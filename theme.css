@@ -34,16 +34,16 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 600; letter-spacing: -.01em; }
   background: url("images/favicon-mark.png") center / contain no-repeat;
 }
 
+/* 見出し（h3）は上位の見出しと同じ太さにそろえる */
+h3 { font-weight: 500 !important; }
+
 /* ヘッダー：トップページと共通（ロゴ・無料相談・ハンバーガー、押すと全画面メニュー） */
 body { padding-top: 72px; }
 .header { position: fixed; z-index: 1000; top: 0; left: 0; right: 0; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 18px;
   padding: 16px clamp(16px, 3.5vw, 48px); background: rgba(246, 248, 249, .72); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
   box-shadow: 0 1px 0 rgba(31, 41, 55, .06); }
 .brand { display: flex; align-items: center; justify-self: start; }
-.brand img { height: 26px; width: auto; max-width: none; aspect-ratio: 4545 / 789; object-fit: contain; flex: none; }
-.header-cta { grid-column: 3; padding: 10px 20px; border-radius: 999px; background: var(--ink); color: #fff !important; font-size: .82rem; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: background .3s; }
-.header-cta:hover { background: var(--tif-dark); }
-.header-cta .ph { width: 14px; height: 14px; }
+.brand img { height: 44px; width: auto; max-width: none; aspect-ratio: 4545 / 789; object-fit: contain; flex: none; }
 /* メニュー：ボタンの下に小さく開くすりガラスのパネル。アイコンは線がつながって × に変わるSVG */
 .menu-btn { grid-column: 4; display: block; width: 44px; height: 44px; padding: 0; position: relative; z-index: 2; background: none; border: 0; cursor: pointer; }
 .menu-btn svg { width: 100%; height: 100%; display: block; }
@@ -63,13 +63,25 @@ body { padding-top: 72px; }
 .nav-item { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 14px; border-radius: 12px; font-size: .95rem; font-weight: 500; color: var(--ink) !important;
   opacity: 0; transform: translateY(-6px); transition: background .25s, color .25s, opacity .4s, transform .5s cubic-bezier(.16, 1, .3, 1); }
 .nav-item:hover { background: rgba(54, 201, 230, .12); color: var(--tif-dark, #1FA8C4) !important; }
-.nav-en { font-size: .64rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #1FA8C4; }
 .nav.is-open .nav-item { opacity: 1; transform: none; }
 .nav.is-open .nav-item:nth-child(1) { transition-delay: .12s; }
 .nav.is-open .nav-item:nth-child(2) { transition-delay: .17s; }
 .nav.is-open .nav-item:nth-child(3) { transition-delay: .22s; }
 .nav.is-open .nav-item:nth-child(4) { transition-delay: .27s; }
-@media (max-width: 600px) { .header { gap: 10px; } .header-cta { padding: 8px 14px; } }
+@media (max-width: 600px) { .header { gap: 10px; } }
+/* ヘッダーのナビ：PC幅は常時横並び（日本語のみ）、860px以下はハンバーガーで開くパネル */
+.nav-item[aria-current="page"] { color: #1FA8C4 !important; background: rgba(54, 201, 230, .12); }
+@media (min-width: 861px) {
+  .menu-btn { display: none; }
+  .nav { top: 0; right: clamp(16px, 3.5vw, 48px); width: auto; height: 76px; padding: 0; border-radius: 0; background: none; border: 0; box-shadow: none;
+    backdrop-filter: none; -webkit-backdrop-filter: none; clip-path: none; opacity: 1; pointer-events: auto; z-index: 1001; display: flex; align-items: center; }
+  .nav-inner { display: flex; gap: 4px; }
+  .nav-item { opacity: 1; transform: none; transition-delay: 0s !important; padding: 8px 16px; font-size: .92rem; white-space: nowrap; position: relative; border-radius: 999px; }
+  .nav-item[aria-current="page"] { background: none; }
+  .nav-item[aria-current="page"]::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 2px; height: 2px; border-radius: 2px; background: #36C9E6; }
+}
+@media (max-width: 860px) { .header { grid-template-columns: auto 1fr auto; } .menu-btn { grid-column: 3; } }
+@media (max-width: 600px) { .brand img { height: 40px; } }
 
 /* ボタン：トップページと同じ、濃い色の丸いボタン */
 .btn-primary, .nav-links .btn-primary, .lp-btn, .lp-cta-btn, .lp-header-cta, .lp-form-submit, button[type="submit"] {
@@ -133,9 +145,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--tif) !important;
 .site-footer { position: relative; z-index: 2; background: var(--ink) !important; color: #fff !important; padding: 70px 0 30px !important; border: 0 !important; backdrop-filter: none !important; }
 .site-footer .wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); }
 .site-footer .footer-grid { display: grid !important; grid-template-columns: 1.4fr 1fr 1fr 1fr !important; gap: 30px !important; }
-.site-footer .footer-brand { display: flex; gap: 10px; align-items: center; align-self: start; padding: 0 !important; }
-.site-footer .brand-mark { width: 22px; height: auto; }
-.site-footer .brand-text { font-size: 1rem; font-weight: 600; letter-spacing: .18em; color: #fff; }
+.site-footer .footer-brand { display: flex; gap: 16px; align-items: center; align-self: start; padding: 0 !important; }
+.site-footer .brand-mark { width: 52px; height: auto; }
+.site-footer .brand-text { white-space: nowrap; font-size: 1.8rem; font-weight: 600; letter-spacing: .18em; color: #fff; }
 .site-footer .brand-text b { font-weight: 400; letter-spacing: .04em; }
 .site-footer h4 { font-size: .78rem !important; letter-spacing: .2em; color: #B2C4CD !important; margin-bottom: 14px; font-weight: 500; }
 .site-footer a { display: block; font-size: .85rem; padding: 4px 0; color: #fff !important; opacity: .85; }
@@ -156,3 +168,4 @@ th[style*="background:#f8f9fa"], td[style*="background:#f8f9fa"] { background: r
    （auto-phrase は Chrome・Edge が対応。未対応のブラウザでは通常の折り返しになる） */
 h1, h2, h3, h4, p, li, dd, dt, summary, figcaption { word-break: auto-phrase; line-break: strict; overflow-wrap: anywhere; }
 h1, h2, h3 { text-wrap: balance; }
+@media (max-width: 600px) { .footer-brand .brand-text, .site-footer .brand-text { font-size: 1.35rem; } .footer-brand .brand-mark, .site-footer .brand-mark { width: 42px; } }

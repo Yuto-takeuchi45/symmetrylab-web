@@ -1047,9 +1047,9 @@ CONTACT_INQUIRY_STATUSES = {"new", "in_progress", "completed", "excluded"}
 CONTACT_FORM_TYPES = {"general", "consulting"}
 CONTACT_FORM_LABELS = {"general": "お問い合わせページ", "consulting": "コンサルティングのご相談（サービスページ）"}
 # 選択肢はフォームの <option> と一致させる。一致しない値は改ざんとみなして受け付けない
-CONTACT_OCCUPATION_CHOICES = {"法人", "主婦", "社会人", "大学院生", "大学生", "高校生", "その他"}
+CONTACT_OCCUPATION_CHOICES = {"法人", "社会人", "大学院生", "大学生", "高校生", "その他"}
 CONTACT_INQUIRY_TYPE_CHOICES = {
-    "general": {"講座内容について", "料金について", "無料相談のお申し込み", "法人でのお申し込み", "その他"},
+    "general": {"対策講座について", "転職支援について", "コンサルティングについて（法人の方）", "無料相談のお申込み", "法人でのお申込み", "その他"},
     "consulting": {"戦略コンサルティング", "ITコンサルティング", "その他"},
 }
 
@@ -3211,14 +3211,13 @@ PUBLIC_SITE_HEAD = (
 PUBLIC_SITE_HEADER = (
     '<canvas id="gl" aria-hidden="true"></canvas>'
     '<header class="header"><a href="/" class="brand"><img src="/images/logo_full.png" alt="SYMMETRY Lab"></a>'
-    '<a href="/contact.html" class="header-cta">無料相談 <svg class="ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>'
     '<button class="menu-btn" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="line line1" d="M 20,29.000046 H 80.000231 C 80.000231,29.000046 94.498839,28.817352 94.532987,66.711331 94.543142,77.980673 90.966081,81.670246 85.259173,81.668997 79.552261,81.667751 75.000211,74.999942 75.000211,74.999942 L 25.000021,25.000058"/><path class="line line2" d="M 20,50 H 80"/><path class="line line3" d="M 20,70.999954 H 80.000231 C 80.000231,70.999954 94.498839,71.182648 94.532987,33.288669 94.543142,22.019327 90.966081,18.329754 85.259173,18.331003 79.552261,18.332249 75.000211,25.000058 75.000211,25.000058 L 25.000021,74.999942"/></svg></button></header>'
     '<nav class="nav" id="nav" aria-label="メニュー"><div class="nav-inner">'
-    '<a href="/" class="nav-item">トップ<span class="nav-en">Home</span></a>'
-    '<a href="/services.html" class="nav-item">サービス<span class="nav-en">Services</span></a>'
-    '<a href="/company.html" class="nav-item">会社概要<span class="nav-en">Company</span></a>'
-    '<a href="/blog/" class="nav-item">コラム<span class="nav-en">Column</span></a>'
-    '<a href="/contact.html" class="nav-item">お問い合わせ<span class="nav-en">Contact</span></a>'
+    '<a href="/" class="nav-item">トップ</a>'
+    '<a href="/services.html" class="nav-item">サービス</a>'
+    '<a href="/company.html" class="nav-item">会社概要</a>'
+    '<a href="/blog/" class="nav-item" aria-current="page">コラム</a>'
+    '<a href="/contact.html" class="nav-item">お問い合わせ</a>'
     '</div></nav>'
 )
 PUBLIC_SITE_FOOTER = (
@@ -3404,8 +3403,7 @@ async def public_blog_index():
         category = html.escape(article["category"] or "コラム")
         cards.append(f'''<article class="column-card"><p class="column-meta">{date} / {category}</p><h2><a href="/blog/{article["slug"]}/">{html.escape(article["title"])}</a></h2><p>{html.escape(article["excerpt"] or article_summary(article["content"]))}</p><p class="column-more"><a href="/blog/{article["slug"]}/">続きを読む</a></p></article>''')
     listing = "".join(cards) or "<p>現在公開中のコラムはありません。</p>"
-    cta = '<div class="column-cta"><h2>ケース面接の準備を、今日から具体化する</h2><p>大手外資コンサル出身者が、思考の癖に合わせて丁寧にケース面接を指導。高い内定率を支える実践的な対策を提供します。</p><p style="margin-bottom:0"><a href="/lp-case.html" class="btn-primary">ケース面接対策を見る</a></p></div>'
-    body = f'<section class="section"><div class="container column-wrap"><div class="section-header"><h1>コラム</h1><p>戦略コンサル転職、ケース面接、実務スキルに役立つ情報を発信しています。</p></div>{listing}{cta}</div></section>'
+    body = f'<link rel="stylesheet" href="/css/sub-page.css?v=20261130-01"><section class="section"><div class="container"><div class="section-header"><p class="section-eyebrow">Column</p><h1>コラム</h1><p>コンサル転職、実務スキルに役立つ情報を発信しています。</p></div><div class="column-wrap" style="margin:0">{listing}</div></div></section>'
     return HTMLResponse(public_layout("コラム | SYMMETRY Lab株式会社", "戦略コンサル転職に役立つコラム。実務スキルやケース面接のノウハウを解説します。", "https://symmetrylab.jp/blog/", body))
 
 

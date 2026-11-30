@@ -142,7 +142,7 @@
     jobList.hidden = true;
     detailContent.hidden = false;
     unavailablePanel.hidden = true;
-    document.getElementById("job-eyebrow").textContent = job.job_type || "RECRUITMENT";
+    document.getElementById("job-eyebrow").textContent = job.job_type || "Recruitment";
     document.getElementById("job-title").textContent = job.title || "求人詳細";
     document.getElementById("job-catch-copy").textContent = job.catch_copy || job.summary || "求人の詳細をご確認ください。";
     const sampleNote = document.getElementById("sample-note");
@@ -184,7 +184,7 @@
     detailContent.hidden = true;
     unavailablePanel.hidden = true;
     startButton.hidden = true;
-    document.getElementById("job-eyebrow").textContent = "RECRUITMENT";
+    document.getElementById("job-eyebrow").textContent = "Recruitment";
     document.getElementById("job-title").textContent = "気になる求人を選ぶ";
     document.getElementById("job-catch-copy").textContent = "Instagram広告からの求人詳細を、求人ごとの専用ページで確認できます。";
     document.getElementById("sample-note").hidden = true;

@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=20260624-0209">
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="css/sub-page.css?v=20261124-01">
+<link rel="stylesheet" href="css/sub-page.css?v=20261130-01">
   <title>お問い合わせ | SYMMETRY Lab株式会社</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-mark.png">
@@ -44,16 +44,15 @@
   <!-- Navigation -->
   <header class="header">
     <a href="index.html" class="brand"><img src="images/logo_full.png" alt="SYMMETRY Lab"></a>
-    <a href="contact.html" class="header-cta">無料相談 <svg class="ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
     <button class="menu-btn" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="line line1" d="M 20,29.000046 H 80.000231 C 80.000231,29.000046 94.498839,28.817352 94.532987,66.711331 94.543142,77.980673 90.966081,81.670246 85.259173,81.668997 79.552261,81.667751 75.000211,74.999942 75.000211,74.999942 L 25.000021,25.000058"/><path class="line line2" d="M 20,50 H 80"/><path class="line line3" d="M 20,70.999954 H 80.000231 C 80.000231,70.999954 94.498839,71.182648 94.532987,33.288669 94.543142,22.019327 90.966081,18.329754 85.259173,18.331003 79.552261,18.332249 75.000211,25.000058 75.000211,25.000058 L 25.000021,74.999942"/></svg></button>
   </header>
   <nav class="nav" id="nav" aria-label="メニュー">
     <div class="nav-inner">
-      <a href="index.html" class="nav-item">トップ<span class="nav-en">Home</span></a>
-      <a href="services.html" class="nav-item">サービス<span class="nav-en">Services</span></a>
-      <a href="company.html" class="nav-item">会社概要<span class="nav-en">Company</span></a>
-      <a href="blog/" class="nav-item">コラム<span class="nav-en">Column</span></a>
-      <a href="contact.html" class="nav-item">お問い合わせ<span class="nav-en">Contact</span></a>
+      <a href="index.html" class="nav-item">トップ</a>
+      <a href="services.html" class="nav-item">サービス</a>
+      <a href="company.html" class="nav-item">会社概要</a>
+      <a href="blog/" class="nav-item">コラム</a>
+      <a href="contact.html" class="nav-item" aria-current="page">お問い合わせ</a>
     </div>
   </nav>
 
@@ -68,8 +67,9 @@
   <section class="section">
     <div class="container">
       <div class="section-header">
+        <p class="section-eyebrow">Contact</p>
         <h1>お問い合わせ</h1>
-        <p style="white-space:nowrap;">講座内容やお申し込みに関するご質問など、お気軽にお問い合わせください。</p>
+        <p>転職支援のお申込みやコンサルティングに関するご質問など、お気軽にお問い合わせください。</p>
       </div>
 
       <div class="fade-in" style="max-width:780px;margin:0 auto;">
@@ -99,7 +99,6 @@
             <select id="occupation" name="occupation" required style="width:100%;padding:0.75rem;border:1px solid #ddd;border-radius:8px;font-size:1rem;box-sizing:border-box;background:#fff;">
               <option value="">選択してください</option>
               <option value="法人">法人</option>
-              <option value="主婦">主婦</option>
               <option value="社会人">社会人</option>
               <option value="大学院生">大学院生</option>
               <option value="大学生">大学生</option>
@@ -112,10 +111,11 @@
             <label for="inquiry-type" style="display:block;font-weight:700;margin-bottom:0.5rem;">お問い合わせ種別 <span style="color:var(--color-tiffany-dark);">*必須</span></label>
             <select id="inquiry-type" name="inquiry_type" required style="width:100%;padding:0.75rem;border:1px solid #ddd;border-radius:8px;font-size:1rem;box-sizing:border-box;background:#fff;">
               <option value="">選択してください</option>
-              <option value="講座内容について">講座内容について</option>
-              <option value="料金について">料金について</option>
-              <option value="無料相談のお申し込み">無料相談のお申し込み</option>
-              <option value="法人でのお申し込み">法人でのお申し込み</option>
+              <option value="対策講座について">対策講座について</option>
+              <option value="転職支援について">転職支援について</option>
+              <option value="コンサルティングについて（法人の方）">コンサルティングについて（法人の方）</option>
+              <option value="無料相談のお申込み">無料相談のお申込み</option>
+              <option value="法人でのお申込み">法人でのお申込み</option>
               <option value="その他">その他</option>
             </select>
           </div>
@@ -133,7 +133,7 @@
           </div>
 
           <div style="text-align:center;">
-            <button type="submit" class="btn-primary" style="padding:0.75rem 2rem;font-size:1rem;cursor:pointer;">送信する</button>
+            <button type="submit" class="btn-soft" style="padding:0.75rem 2rem;font-size:1rem;cursor:pointer;">送信する</button>
           </div>
         </form>
         <!-- 送信完了の表示（送信が成功したらフォームと入れ替える） -->
@@ -146,39 +146,39 @@
     </div>
   </section>
 
-  <!-- よくある質問：お問い合わせ前によく聞かれる内容を抜粋。回答文は faq.html と同じ内容にそろえる（食い違いを防ぐため） -->
-  <section class="section" id="faq">
+  <!-- よくある質問（トップページと同じ体裁）：内容は faq.html の該当6問と同じ -->
+  <section class="section faq-home" id="faq">
     <div class="container">
-      <div class="section-header">
-        <h2>よくある質問</h2>
-        <p>お問い合わせの前に、よくいただくご質問をご確認ください。</p>
-      </div>
-      <div class="fade-in" style="max-width:780px;margin:0 auto;">
-        <details class="faq-item">
-          <summary>申し込み前に相談することはできますか？</summary>
-          <p>はい。無料相談を承っております。研修内容やご自身のキャリアプランについて、お気軽に上のお問い合わせフォームよりご連絡ください。</p>
-        </details>
-        <details class="faq-item">
-          <summary>講座はオンラインですか？対面ですか？</summary>
-          <p>現在はオンライン（Microsoft Teams）での開催を基本としております。対面での開催をご希望の場合は、お問い合わせフォームよりご相談ください。</p>
-        </details>
-        <details class="faq-item">
-          <summary>申し込み後の流れを教えてください。</summary>
-          <p>お申し込み完了後、講師と日程調整を行い、実施日時を確定します。その後、受講料をお支払いしていただきます。</p>
-        </details>
-        <details class="faq-item">
-          <summary>お支払い方法は何がありますか？</summary>
-          <p>クレジットカード決済（Stripe）をご利用いただけます。VISA、Mastercard、American Express、JCBなど主要なカードブランドに対応しております。</p>
-        </details>
-        <details class="faq-item">
-          <summary>キャンセル・日程変更はできますか？</summary>
-          <p>講座開始日の7日前までのキャンセルは全額返金いたします。7日前〜前日のキャンセルは受講料の50%をキャンセル料として申し受けます。なお、当日のキャンセルは返金いたしかねます。また、日程変更は講座開始日の3日前まで無料で承ります。</p>
-        </details>
-        <details class="faq-item">
-          <summary>法人での申し込みは可能ですか？</summary>
-          <p>はい。法人でのお申し込みも承っております。請求書払いなどのご要望がございましたら、お問い合わせフォームよりご相談ください。</p>
-        </details>
-        <p style="text-align:center;margin-top:2rem;"><a href="faq.html" class="btn-outline">すべての質問を見る</a></p>
+      <div class="faq-body">
+        <p class="label"><img src="images/favicon-mark.png" alt="" class="lbl-mark">FAQ</p>
+        <h2 class="h2">よくある質問</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>コンサル未経験でも受講できますか？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>はい、コンサル未経験の方でも受講いただけます。ケース面接対策講座は基礎から段階的に学べるカリキュラムで、ジョブ対策講座もDay1でM&amp;Aの基礎から解説しますので、予備知識がなくても問題ございません。</p>
+          </details>
+          <details class="faq-item">
+            <summary>講座はオンラインですか？対面ですか？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>現在はオンライン（Microsoft Teams）での開催を基本としております。対面をご希望の場合は、お問い合わせフォームよりご相談ください。</p>
+          </details>
+          <details class="faq-item">
+            <summary>ケース面接対策講座の新卒向けと中途向けの違いは何ですか？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>新卒向けはフレームワーク思考やフェルミ推定など基礎を重点的に扱います。中途向けは職務経験を活かした差別化や、より高度なビジネスケース・プレゼンケースへの対応など応用的な内容が中心です。</p>
+          </details>
+          <details class="faq-item">
+            <summary>どのような規模の企業が対象ですか？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>従業員数名から数百名規模の企業を中心にご支援しています。これまで費用面で外部のコンサルティングを利用しづらかった企業にも、ご相談いただける体制としております。</p>
+          </details>
+          <details class="faq-item">
+            <summary>料金や契約形態を教えてください。<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>ご相談内容を伺ったうえで、範囲と期間に応じて着手前にお見積りをご提示します。少人数で進めるため、大手ファームに比べて費用を抑えてご依頼いただけます。契約形態はプロジェクト単位の固定報酬を基本とし、月額の顧問契約にも対応しています。</p>
+          </details>
+          <details class="faq-item">
+            <summary>課題がまだ整理できていない段階でも相談できますか？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>はい。初回のご相談で「何を決める必要があるのか」を一緒に整理するところから始めます。整理の結果、外部支援が不要と判断した場合はその旨を率直にお伝えします。初回のご相談は無料です。</p>
+          </details>
+        </div>
+        <a href="faq.html" class="bbox-link">すべての質問を見る <svg class="ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
       </div>
     </div>
   </section>

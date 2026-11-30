@@ -715,7 +715,7 @@
     const btn = document.getElementById('submitBtn');
     if (picks.length > 0) {
       btn.disabled = false;
-      btn.textContent = 'お支払いに進む →';
+      btn.textContent = 'お支払いに進む';
     } else {
       btn.disabled = true;
       btn.textContent = '日程・時間を選択してください';
@@ -794,7 +794,7 @@
     } catch (err) {
       alert('予約処理でエラーが発生しました。\n' + err.message);
       btn.disabled = false;
-      btn.textContent = 'お支払いに進む →';
+      btn.textContent = 'お支払いに進む';
     }
   }
 

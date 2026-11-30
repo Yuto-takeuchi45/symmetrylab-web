@@ -22,7 +22,7 @@
 .sm-label::before { content: ""; width: 14px; height: 16px; flex: none; background: url("../images/favicon-mark.png") center / contain no-repeat; }
 .sm-h1 { margin: 0 0 32px; font-size: clamp(2.4rem, 5.6vw, 4.8rem); font-weight: 500; line-height: 1.18; letter-spacing: -.01em; color: var(--sm-ink); text-wrap: balance; }
 .sm-h1 em { font-style: normal; color: var(--sm-tif); }
-.sm-h2 { margin: 0 0 40px; font-size: clamp(1.9rem, 3.8vw, 3.2rem); font-weight: 500; line-height: 1.32; color: var(--sm-ink); text-wrap: balance; }
+.sm-h2 { margin: 0 0 40px; font-size: clamp(2rem, 4.2vw, 3.6rem); font-weight: 500; line-height: 1.32; color: var(--sm-ink); text-wrap: balance; }
 .sm-lead { max-width: 720px; margin: 0; color: var(--sm-ink-2); font-size: 1rem; line-height: 2; }
 
 /* 項目名と内容の一覧（会社概要の表など）：上に濃い罫線、各行を細い罫線で区切る */
@@ -32,3 +32,12 @@
 .sm-dl dd { margin: 0; color: var(--sm-ink); line-height: 1.9; }
 .sm-dl ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 @media (max-width: 700px) { .sm-dl > div { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; } }
+
+/* Mission：「をもたらす。」だけ1行目と同じ黒 */
+.sm-h1 .sm-blk { color: var(--sm-ink); }
+/* 事業内容：見出し付きの箇条 */
+.sm-dl .sm-biz + .sm-biz { margin-top: 18px; }
+.sm-dl .sm-biz h3 { margin: 0 0 4px; font-size: 1rem; font-weight: 500; color: var(--sm-ink); }
+/* 事業内容：「・」を本文と分離させない（ぶら下げインデント） */
+.sm-dl .sm-biz li { display: flex; }
+.sm-dl .sm-biz li::before { content: "・"; flex: none; }

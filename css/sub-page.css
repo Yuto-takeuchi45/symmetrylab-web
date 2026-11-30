@@ -42,7 +42,7 @@ main > .section:last-of-type > .container, body > .section:last-of-type > .conta
   white-space: normal !important; text-wrap: balance; margin: 0 0 24px !important;
 }
 .section-header h1 br.mobile-only, .section-header h2 br.mobile-only { display: none; }
-.section-header p:not(.section-eyebrow) { color: var(--sp-mute) !important; text-align: left !important; white-space: normal !important; max-width: 720px; margin: 0 !important; }
+.section-header p:not(.section-eyebrow) { color: var(--sp-ink-2) !important; font-size: 17px !important; text-align: left !important; white-space: normal !important; max-width: 720px; margin: 0 !important; }
 
 /* 本文の幅を絞って中央に寄せていた箱は、左寄せにする（フォームは読みやすい幅を保つ） */
 .section [style*="margin:0 auto"] { margin-left: 0 !important; margin-right: 0 !important; }
@@ -114,3 +114,33 @@ main > .section:last-of-type > .container, body > .section:last-of-type > .conta
 
 /* 日本語の改行：旧デザインの keep-all を、文節の切れ目で折り返す指定に置き換える */
 .section h1, .section h2, .section h3, .section h4, .section p, .section li, .section td, .section th { word-break: auto-phrase !important; line-break: strict; overflow-wrap: anywhere !important; }
+
+/* --- 薄水色ボタン（フォーム送信）：薄水色の地・黒文字、hover/クリックでコーポレート水色の地・白文字 --- */
+.section button.btn-soft, .section button[type="submit"].btn-soft {
+  background: rgb(215, 244, 250) !important; color: var(--sp-ink) !important; border: 0 !important; border-radius: 999px !important;
+  box-shadow: none !important; transition: background .3s, color .3s !important; transform: none !important;
+}
+.section button.btn-soft:hover, .section button.btn-soft:active, .section button.btn-soft:focus-visible {
+  background: var(--sp-tif) !important; color: #fff !important; transform: none !important;
+}
+
+/* --- トップページと同じ体裁の「よくある質問」（お問い合わせページ）。トップの style.css と同じ指定を、旧 css/style.css の .faq-item より優先させて再現 --- */
+.faq-home .faq-body { max-width: 760px; display: flex; flex-direction: column; gap: 0; }
+.faq-home .label { font-size: .92rem; font-weight: 500; letter-spacing: .01em; color: var(--sp-ink); margin: 0 0 24px; display: flex; align-items: center; gap: 10px; }
+.faq-home .lbl-mark { width: 13px; height: auto; }
+.faq-home .h2 { font-size: clamp(2rem, 4.2vw, 3.6rem); font-weight: 500; line-height: 1.32; letter-spacing: -.005em; margin: 0 0 34px; color: var(--sp-ink); }
+.faq-home .faq-list { display: grid; gap: 10px; margin-bottom: 28px; }
+.faq-home .faq-item { background: linear-gradient(135deg, rgba(255,255,255,.42), rgba(255,255,255,.12)); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(255,255,255,.75); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 20px 50px -30px rgba(31,41,55,.25); border-radius: 4px; }
+.faq-home .faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: flex-start; align-items: center; gap: 16px; padding: 20px 24px; font-weight: 600; font-size: 1rem; color: var(--sp-ink); }
+.faq-home .faq-item summary::-webkit-details-marker { display: none; }
+.faq-home .faq-item summary::before { content: "Q"; color: var(--sp-tif-dark); font-weight: 600; margin-right: 4px; }
+.faq-home .faq-item summary::after, .faq-home .faq-item[open] summary::after { content: none; }
+.faq-home .faq-icon { margin-left: auto; position: relative; width: 14px; height: 14px; flex: none; }
+.faq-home .faq-icon::before, .faq-home .faq-icon::after { content: ""; position: absolute; left: 0; top: 50%; width: 14px; height: 1.5px; background: var(--sp-ink); transition: transform .35s cubic-bezier(.16,1,.3,1); }
+.faq-home .faq-icon::after { transform: rotate(90deg); }
+.faq-home .faq-item[open] .faq-icon::after { transform: rotate(0); }
+.faq-home .faq-item p { padding: 0 24px 22px 48px; color: var(--sp-ink-2); font-size: .93rem; line-height: 1.9; margin: 0; max-width: none; }
+.faq-home .bbox-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 600; padding: 10px 16px; border: 1px solid var(--sp-ink); border-radius: 999px; color: var(--sp-ink); transition: background .3s, color .3s; text-decoration: none; }
+.faq-home .bbox-link:hover { background: var(--sp-ink); color: #fff; }
+.faq-home .bbox-link .ph { width: 14px; height: 14px; }
+@media (max-width: 600px) { .faq-home .faq-item summary { padding: 18px; font-size: .95rem; } .faq-home .faq-item p { padding: 0 18px 20px 40px; } }

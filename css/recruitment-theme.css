@@ -22,7 +22,7 @@ body { background: transparent; }
 #gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
 
 /* ヘッダー：HPと同じロゴ画像 */
-.brand-lockup img.brand-full { width: auto; height: 26px; border-radius: 0; }
+.brand-lockup img.brand-full { width: auto; height: 44px; border-radius: 0; }
 .header-label { color: #0E7F96; letter-spacing: .12em; }
 
 /* ファーストビュー：紺の板と黄色い円をやめ、すりガラスのパネルに濃い文字 */
@@ -64,8 +64,8 @@ body { background: transparent; }
 .site-footer .wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); }
 .site-footer .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; }
 .site-footer .footer-brand { display: flex; gap: 10px; align-items: center; align-self: start; text-decoration: none; }
-.site-footer .brand-mark { width: 22px; height: auto; }
-.site-footer .brand-text { font-size: 1rem; font-weight: 600; letter-spacing: .18em; color: #fff; }
+.site-footer .brand-mark { width: 52px; height: auto; }
+.site-footer .brand-text { white-space: nowrap; font-size: 1.8rem; font-weight: 600; letter-spacing: .18em; color: #fff; }
 .site-footer .brand-text b { font-weight: 400; letter-spacing: .04em; }
 .site-footer h4 { margin: 0 0 14px; font-size: .78rem; letter-spacing: .2em; color: #B2C4CD; font-weight: 500; }
 .site-footer a { display: block; padding: 4px 0; font-size: .85rem; font-weight: 400; color: #fff; opacity: .85; text-decoration: none; }
@@ -76,3 +76,4 @@ body { background: transparent; }
 /* 日本語の改行：文節の切れ目で折り返す（下層ページ共通の指定と同じ） */
 h1, h2, h3, h4, p, li, dd, dt { word-break: auto-phrase; line-break: strict; overflow-wrap: anywhere; }
 h1, h2, h3 { text-wrap: balance; }
+@media (max-width: 600px) { .footer-brand .brand-text, .site-footer .brand-text { font-size: 1.35rem; } .footer-brand .brand-mark, .site-footer .brand-mark { width: 42px; } }

@@ -42,18 +42,20 @@
     }
     .modal {
       background: #fff;
-      border-radius: 12px;
+      border-radius: 16px;
       max-width: 520px;
       width: 100%;
       max-height: 90vh;
-      overflow-y: auto;
+      overflow: hidden; /* 四隅の角丸を保つ。スクロールは .modal-body 内で行う */
+      display: flex;
+      flex-direction: column;
       box-shadow: 0 8px 32px rgba(0,0,0,0.2);
     }
     .modal-header {
       background: var(--color-primary);
       color: #fff;
       padding: 1.25rem 1.5rem;
-      border-radius: 12px 12px 0 0;
+      flex: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -73,6 +75,9 @@
     }
     .modal-body {
       padding: 1.5rem;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
     }
     .modal-price {
       text-align: center;
@@ -226,6 +231,28 @@
       padding: 1rem;
       color: var(--color-text-light);
     }
+    /* ジョブ対策 Day カード */
+    .grid-3 .service-card-body ul { min-height: 11.5rem; }
+    .day-card-image { display: block; width: min(100%, 360px); max-width: calc(100% - 32px); height: auto; margin: 1rem auto 0; object-fit: contain; }
+    /* お支払い注記（小さく・薄いグレー） */
+    .booking-pay-note { margin: 1.5rem 0 0; }
+    .booking-pay-note p { margin: 0; font-size: .75rem; line-height: 1.8; color: var(--color-text-light, #6b7280); }
+    .booking-pay-note a { color: inherit; text-decoration: underline; }
+    /* 同意チェック（サービスページのコンサル相談フォームと同じ見た目） */
+    .bk-consent { display: flex; gap: 10px; align-items: flex-start; font-size: .86rem; font-weight: 500; color: #1F2937; margin: 0 0 1rem; cursor: pointer; }
+    .bk-consent input { margin-top: 6px; flex: none; }
+    .bk-consent a { color: #1FA8C4; text-decoration: underline; }
+    .bk-consent i { font-style: normal; font-size: .7rem; font-weight: 600; color: #fff; background: #1FA8C4; border-radius: 2px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
+    /* 送信ボタン：薄水色＋黒文字 → hover/クリックでコーポレート水色＋白文字 */
+    button.btn-primary.bk-submit {
+      width: 100%; padding: 1rem; font-size: 1.1rem;
+      background: rgb(215, 244, 250) !important; color: #1F2937 !important; box-shadow: none !important; transform: none !important;
+      transition: background .3s ease, color .3s ease !important;
+    }
+    button.btn-primary.bk-submit:hover, button.btn-primary.bk-submit:active, button.btn-primary.bk-submit:focus-visible {
+      background: #36C9E6 !important; color: #fff !important; transform: none !important;
+    }
+    button.btn-primary.bk-submit:disabled { opacity: .7; cursor: wait; }
     .selected-datetime {
       background: #f0fafe;
       border: 1px solid var(--color-accent);
@@ -256,16 +283,15 @@
   <!-- Navigation -->
   <header class="header">
     <a href="index.html" class="brand"><img src="images/logo_full.png" alt="SYMMETRY Lab"></a>
-    <a href="contact.html" class="header-cta">無料相談 <svg class="ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
     <button class="menu-btn" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="line line1" d="M 20,29.000046 H 80.000231 C 80.000231,29.000046 94.498839,28.817352 94.532987,66.711331 94.543142,77.980673 90.966081,81.670246 85.259173,81.668997 79.552261,81.667751 75.000211,74.999942 75.000211,74.999942 L 25.000021,25.000058"/><path class="line line2" d="M 20,50 H 80"/><path class="line line3" d="M 20,70.999954 H 80.000231 C 80.000231,70.999954 94.498839,71.182648 94.532987,33.288669 94.543142,22.019327 90.966081,18.329754 85.259173,18.331003 79.552261,18.332249 75.000211,25.000058 75.000211,25.000058 L 25.000021,74.999942"/></svg></button>
   </header>
   <nav class="nav" id="nav" aria-label="メニュー">
     <div class="nav-inner">
-      <a href="index.html" class="nav-item">トップ<span class="nav-en">Home</span></a>
-      <a href="services.html" class="nav-item">サービス<span class="nav-en">Services</span></a>
-      <a href="company.html" class="nav-item">会社概要<span class="nav-en">Company</span></a>
-      <a href="blog/" class="nav-item">コラム<span class="nav-en">Column</span></a>
-      <a href="contact.html" class="nav-item">お問い合わせ<span class="nav-en">Contact</span></a>
+      <a href="index.html" class="nav-item">トップ</a>
+      <a href="services.html" class="nav-item">サービス</a>
+      <a href="company.html" class="nav-item">会社概要</a>
+      <a href="blog/" class="nav-item">コラム</a>
+      <a href="contact.html" class="nav-item">お問い合わせ</a>
     </div>
   </nav>
 
@@ -283,73 +309,67 @@
   <section class="section">
     <div class="container">
       <div class="section-header">
+        <p class="section-eyebrow">Apply</p>
         <h1>お申し込み</h1>
         <p>ご希望のプログラムを選択してお申し込みください</p>
       </div>
 
       <div class="grid-3 fade-in">
-        <!-- ジョブ対策講座 -->
         <div class="service-card">
           <div class="service-card-header">
-            <h3>ジョブ対策講座</h3>
-            <p class="text-small" style="opacity:0.8">全3回 / M&A実務スキル習得</p>
+            <h3>Day1：基礎編</h3>
+            <p class="text-small">ジョブ対策講座</p>
           </div>
+          <img src="images/Day1.png" alt="Day1 参考スライド" class="day-card-image">
           <div class="service-card-body" style="text-align:center;">
             <ul style="text-align:left;">
-              <li>Day1：M&A基礎知識編</li>
-              <li>Day2：M&A実務編</li>
-              <li>Day3：実務スキル習得編</li>
+              <li>M&Aプロセスの全体像</li>
+              <li>M&Aプロセスの各フェーズでの主要論点</li>
+              <li>M&Aにおける戦略コンサルの立ち位置と役割</li>
             </ul>
             <p style="font-size:1.5rem;font-weight:700;margin:1.5rem 0 0.5rem;">¥9,000<span style="font-size:0.9rem;font-weight:400;"> / 各日（税込）</span></p>
             <p class="text-small text-light">各日テキスト込み</p>
-            <button class="btn-primary" style="margin-top:1rem;" data-training-type="practical_skills" onclick="openBookingModal(this)">この講座に申し込む</button>
+            <button class="btn-primary" style="margin-top:1rem;" data-training-type="practical_skills" data-day="Day1" data-day-name="Day1：基礎編" onclick="openBookingModal(this)">この講座に申し込む</button>
           </div>
         </div>
-
-        <!-- ケース面接対策 新卒 -->
         <div class="service-card">
           <div class="service-card-header">
-            <h3>ケース面接対策（新卒）</h3>
-            <p class="text-small" style="opacity:0.8">大学生・大学院生対象</p>
+            <h3>Day2：実務編</h3>
+            <p class="text-small">ジョブ対策講座</p>
           </div>
+          <img src="images/Day2.png" alt="Day2 参考スライド" class="day-card-image">
           <div class="service-card-body" style="text-align:center;">
             <ul style="text-align:left;">
-              <li>フレームワーク思考の基礎</li>
-              <li>フェルミ推定の解法</li>
-              <li>模擬面接3回付き</li>
+              <li>DD（デュー・デリジェンス）の種類と概要</li>
+              <li>BDDの主要論点</li>
+              <li>外部・内部環境分析における実践演習</li>
             </ul>
-            <p style="font-size:1.5rem;font-weight:700;margin:1.5rem 0 0.5rem;">¥9,000<span style="font-size:0.9rem;font-weight:400;"> / 1時間（税込）</span></p>
-            <p class="text-small text-light">個別フィードバック付き</p>
-            <button class="btn-primary" style="margin-top:1rem;" data-training-type="case_interview_new" onclick="openBookingModal(this)">この講座に申し込む</button>
+            <p style="font-size:1.5rem;font-weight:700;margin:1.5rem 0 0.5rem;">¥9,000<span style="font-size:0.9rem;font-weight:400;"> / 各日（税込）</span></p>
+            <p class="text-small text-light">各日テキスト込み</p>
+            <button class="btn-primary" style="margin-top:1rem;" data-training-type="practical_skills" data-day="Day2" data-day-name="Day2：実務編" onclick="openBookingModal(this)">この講座に申し込む</button>
           </div>
         </div>
-
-        <!-- ケース面接対策 中途 -->
         <div class="service-card">
           <div class="service-card-header">
-            <h3>ケース面接対策（中途）</h3>
-            <p class="text-small" style="opacity:0.8">社会人経験者対象</p>
+            <h3>Day3：総合編</h3>
+            <p class="text-small">ジョブ対策講座</p>
           </div>
+          <img src="images/Day3.png" alt="Day3 参考スライド" class="day-card-image">
           <div class="service-card-body" style="text-align:center;">
             <ul style="text-align:left;">
-              <li>中途面接の差別化戦略</li>
-              <li>高度なケース解法</li>
-              <li>模擬面接3回付き</li>
+              <li>DD結果を投資判断示唆へ接続する方法</li>
+              <li>事業計画の策定</li>
+              <li>資料作成・Excel等の実務スキルの習得</li>
             </ul>
-            <p style="font-size:1.5rem;font-weight:700;margin:1.5rem 0 0.5rem;">¥9,000<span style="font-size:0.9rem;font-weight:400;"> / 1時間（税込）</span></p>
-            <p class="text-small text-light">個別フィードバック付き</p>
-            <button class="btn-primary" style="margin-top:1rem;" data-training-type="case_interview_mid" onclick="openBookingModal(this)">この講座に申し込む</button>
+            <p style="font-size:1.5rem;font-weight:700;margin:1.5rem 0 0.5rem;">¥9,000<span style="font-size:0.9rem;font-weight:400;"> / 各日（税込）</span></p>
+            <p class="text-small text-light">各日テキスト込み</p>
+            <button class="btn-primary" style="margin-top:1rem;" data-training-type="practical_skills" data-day="Day3" data-day-name="Day3：総合編" onclick="openBookingModal(this)">この講座に申し込む</button>
           </div>
         </div>
       </div>
 
-      <div class="fade-in" style="max-width:700px;margin:2rem auto;padding:1.5rem;background:#f8f9fa;border-radius:8px;">
-        <h3 style="margin-bottom:0.5rem;">お支払いについて</h3>
-        <ul>
-          <li>お支払いはStripeによるクレジットカード決済となります。</li>
-          <li>お申し込み後、自動返信メールにて受講詳細をお送りします。</li>
-          <li>キャンセルポリシーについては<a href="faq.html">よくある質問</a>をご確認ください。</li>
-        </ul>
+      <div class="fade-in booking-pay-note">
+        <p>お支払いはStripeによるクレジットカード決済となります。<br>お申し込み後、自動返信メールにて受講詳細をお送りします。<br>キャンセルポリシーについては<a href="faq.html">よくある質問</a>をご確認ください。</p>
       </div>
     </div>
   </section>
@@ -409,15 +429,10 @@
             <input type="tel" id="booking-phone" name="customer_phone" required placeholder="090-1234-5678">
           </div>
           <div class="form-group">
-            <label for="booking-company">会社名・所属（任意）</label>
-            <input type="text" id="booking-company" name="customer_company" placeholder="株式会社〇〇">
-          </div>
-          <div class="form-group">
             <label for="booking-status">ご職業・ご身分 <span class="required">*必須</span></label>
             <select id="booking-status" name="customer_status" required>
               <option value="">選択してください</option>
               <option value="法人">法人</option>
-              <option value="主婦">主婦</option>
               <option value="社会人">社会人</option>
               <option value="大学院生">大学院生</option>
               <option value="大学生">大学生</option>
@@ -426,10 +441,17 @@
             </select>
           </div>
 
-          <button type="submit" class="btn-primary" id="submit-btn" style="width:100%;padding:1rem;font-size:1.1rem;">
+          <div class="form-group">
+            <label for="booking-coupon">クーポンコード <span style="color:var(--color-text-light);font-size:11px;font-weight:400;">（お持ちの場合）</span></label>
+            <input type="text" id="booking-coupon" name="referral_code" placeholder="例：FRIEND-XXXX">
+          </div>
+
+          <label class="cf-consent bk-consent"><input type="checkbox" id="booking-consent" name="privacy_consent" required><span><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します <i>必須</i></span></label>
+
+          <button type="submit" class="btn-primary bk-submit" id="submit-btn">
             お支払いに進む
           </button>
-          <p class="text-small text-light text-center" style="margin-top:0.75rem;">Stripeの安全な決済画面に移動します</p>
+          <p class="text-small text-light text-center" style="margin-top:0.75rem;">Stripeの決済画面に移動します</p>
         </form>
 
         <div id="modal-no-dates" class="no-dates" style="display:none;">
@@ -458,6 +480,8 @@
     let selectedTime = null;
     let currentYear, currentMonth;
     let currentTrainingType = '';
+    let currentDay = '';
+    let currentDayName = '';
     let blockedDates = [];
     const DAY_NAMES = ['日', '月', '火', '水', '木', '金', '土'];
 
@@ -477,6 +501,8 @@
 
     async function openBookingModal(btn) {
       currentTrainingType = btn.dataset.trainingType;
+      currentDay = btn.dataset.day || '';
+      currentDayName = btn.dataset.dayName || '';
       const modal = document.getElementById('booking-modal');
       const form = document.getElementById('booking-form');
       const loading = document.getElementById('modal-loading');
@@ -489,6 +515,7 @@
       selectedTime = null;
       document.getElementById('booking-training-type').value = currentTrainingType;
       document.getElementById('booking-training-date').value = '';
+      document.getElementById('modal-title').textContent = currentDayName ? `ジョブ対策講座 ${currentDayName} お申し込み` : 'お申し込み';
       document.getElementById('time-slots-section').style.display = 'none';
       document.getElementById('selected-datetime').style.display = 'none';
 
@@ -500,7 +527,7 @@
         if (!res.ok) throw new Error('情報の取得に失敗しました');
         const data = await res.json();
 
-        document.getElementById('modal-title').textContent = data.training_name + ' お申し込み';
+        if (!currentDayName) document.getElementById('modal-title').textContent = data.training_name + ' お申し込み';
         document.getElementById('modal-price').innerHTML = data.price_label;
         blockedDates = data.blocked_dates || [];
 
@@ -673,7 +700,9 @@
         customer_name: document.getElementById('booking-name').value,
         customer_email: document.getElementById('booking-email').value,
         customer_phone: document.getElementById('booking-phone').value,
-        customer_company: document.getElementById('booking-company').value,
+        sessions: 1,
+        booking_notes: currentDay ? `受講Day: ${currentDay} (${currentDayName})` : '',
+        referral_code: document.getElementById('booking-coupon').value.trim(),
       };
 
       try {

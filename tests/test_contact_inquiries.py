@@ -43,7 +43,7 @@ class ContactInquiryApiTests(unittest.TestCase):
             "email": "taro@example.com",
             "phone": "090-1234-5678",
             "occupation": "社会人",
-            "inquiry_type": "講座内容について",
+            "inquiry_type": "対策講座について",
             "message": "ケース面接対策講座について質問があります。",
             "privacy_consent": True,
             "page_url": "https://symmetrylab.jp/contact.html",
