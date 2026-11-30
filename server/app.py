@@ -3204,7 +3204,7 @@ def get_article_by_slug(slug: str):
 PUBLIC_SITE_HEAD = (
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
     '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">'
-    '<link rel="stylesheet" href="/css/style.css?v=20260714"><link rel="stylesheet" href="/theme.css">'
+    '<link rel="stylesheet" href="/css/style.css?v=20260714"><link rel="stylesheet" href="/theme.css?v=20261130-01">'
     '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-mark.png">'
     '<link rel="apple-touch-icon" sizes="192x192" href="/images/favicon-192x192.png">'
 )
