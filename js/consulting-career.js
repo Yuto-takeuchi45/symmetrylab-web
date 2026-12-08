@@ -27,12 +27,15 @@ document.addEventListener('DOMContentLoaded', () => {
     ['career-name', '氏名を入力してください。'],
     ['career-email', '有効なメールアドレスを入力してください。'],
     ['career-phone', '電話番号を入力してください。'],
+    ['career-age', '年齢を入力してください（18〜80歳）。'],
+    ['career-education', '最終学歴を選択してください。'],
     ['career-industry', '現在の業界を選択してください。'],
     ['career-job', '現在の職種を選択してください。'],
     ['career-experience', '社会人経験年数を選択してください。'],
-    ['career-income', '現在の年収帯を選択してください。'],
-    ['career-timing', '転職希望時期を選択してください。'],
-    ['career-status', '現在の転職活動・選考状況を選択してください。']
+    ['career-income', '現在のおおよその年収を選択してください。'],
+    ['career-timing', '転職・キャリア相談の時期を選択してください。'],
+    ['career-status', '現在の転職活動・選考状況を選択してください。'],
+    ['career-priority', '最も大切にしたいことを選択してください。']
   ];
 
   const schedule = {
@@ -243,6 +246,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const email = document.getElementById('career-email');
     if (email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
       showError('career-email', 'メールアドレスの形式を確認してください。');
+      valid = false;
+    }
+
+    const age = document.getElementById('career-age');
+    if (age.value.trim() && !(/^\d+$/.test(age.value.trim()) && Number(age.value) >= 18 && Number(age.value) <= 80)) {
+      showError('career-age', '年齢は18〜80の数字で入力してください。');
       valid = false;
     }
 

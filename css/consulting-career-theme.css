@@ -1,55 +1,10 @@
 /* =========================================================
-   コンサル転職支援LP（consulting-career/）のページ構成
-   - サービスページ（services.html）と同じ style.css の部品（.sec / .wrap / .label / .h2 / .jc-* / .svc-item / .consult-* / .faq-*）を使い、
-     このファイルでは LP 固有の調整だけを行う
+   コンサル転職支援（consulting-career/）のページ構成
+   - お問い合わせページ（contact.html）と同じ共通部品（ヘッダー・背景・フッター・見出し・FAQ）を使い、
+     このファイルではこのページだけの調整を行う
    - フォームの項目・ID・送信処理（js/consulting-career.js）には手を加えず、見た目だけを変える
    ========================================================= */
-html { scroll-padding-top: 96px; background: #F6F8F9; }
-body.career-page { background: transparent; }
-#gl { z-index: -1; }
-main { z-index: 2; }
-
-/* ヘッダー：下層ページ共通の、すりガラスの帯 */
-.career-page .header { z-index: 1000; padding: 16px clamp(16px, 3.5vw, 48px); background: rgba(246, 248, 249, .72); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 1px 0 rgba(31, 41, 55, .06); }
-.career-page .nav { top: 76px; }
-@media (min-width: 861px) { .career-page .nav { top: 0; height: 76px; } }
-
-/* ファーストビュー：サービスページの「転職支援」ブロックと同じ構成（ラベル＋大見出し＋説明＋Point） */
-.career-hero { padding: 176px 0 0; }
-.career-hero .sec-head { max-width: none; }
-.career-hero h1.h2 { font-weight: 500; }
-.career-hero h1 span { color: var(--tiffany); }
-.career-lead { max-width: 620px; }
-.career-hero .jc-points { margin-top: 24px; }
-.career-hero-actions { margin-top: 40px; }
-.career-cta { max-width: 420px; padding: 14px 24px; gap: 16px; }
-.career-cta-text { display: grid; gap: 0; line-height: 1.5; }
-.career-cta-text small { font-size: .72rem; font-weight: 400; color: var(--ink-2); }
-.career-cta:hover .career-cta-text small, .career-cta:active .career-cta-text small, .career-cta:focus-visible .career-cta-text small { color: rgba(255, 255, 255, .9); }
-
-/* 各セクション：背景の上に直接置く（枠で囲わない） */
-.career-section { padding: 120px 0 0; }
-.career-section .h2 { margin-bottom: 40px; }
-.career-target-card h3 { font-size: 1.1rem; font-weight: 600 !important; line-height: 1.5; }
-.career-flow-note { max-width: none; }
-
-/* 申込エリア：サービスページの「コンサルティングのご相談」と同じ構成 */
-.career-application { padding-top: 120px; }
-.career-application-message > p.consult-lead { margin-top: 0; }
-.career-application .consult-intro .h2 { font-size: clamp(1.9rem, 3.2vw, 2.8rem); }
-.career-disclaimer { max-width: 560px; }
-.career-form-card { min-width: 0; }
-
-/* よくある質問：トップページのFAQと同じ */
-.career-faq { display: block; padding: 120px 0 160px; }
-.career-faq .faq-body { max-width: 760px; }
-
-@media (max-width: 900px) {
-  .career-hero { padding-top: 120px; }
-  .career-section, .career-application { padding-top: 80px; }
-  .career-faq { padding: 80px 0 100px; }
-}
-@media (max-width: 700px) {
-  .career-lead br { display: none; }
-  .career-cta { max-width: none; }
-}
+.career-contact > .container { padding-bottom: 0 !important; }
+.career-contact .section-header { margin-bottom: 40px !important; }
+/* 説明文は指定どおりの改行位置で表示する（幅を絞らない） */
+.career-contact .section-header p:not(.section-eyebrow) { max-width: none; }

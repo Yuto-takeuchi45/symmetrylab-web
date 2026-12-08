@@ -198,6 +198,10 @@ class CareerApplicationRequest(BaseModel):
     area: str
     timing: str
     status: str
+    # Instagram広告（career-check）と同じ質問項目。既存テーブルに列を足さず、相談内容（message）の末尾へ保存する
+    age: str = ""
+    education: str = ""
+    priority: str = ""
     message: str = ""
     appointment: str = ""
     appointment_mode: str = ""
@@ -1412,10 +1416,26 @@ CAREER_APPLICATION_CHOICES = {
     "industry": {"金融・保険", "IT・インターネット", "メーカー", "商社・物流", "広告・メディア", "官公庁・非営利", "小売・サービス", "医療・ヘルスケア", "コンサルティング", "その他"},
     "job": {"営業・事業開発", "企画・マーケティング", "経営企画・管理", "IT・エンジニア", "金融専門職", "コンサルタント", "その他"},
     "experience": {"1~3年目", "4~6年目", "7~10年目", "11年目以上"},
-    "income": {"300万円未満", "300~600万円未満", "600~800万円未満", "800~1000万円未満", "1000万円以上"},
+    # 年収・転職時期は Instagram広告（career-check）の選択肢に合わせた。旧フォームの値も過去データ・キャッシュ済みページ向けに受け付ける
+    "income": {
+        "〜399万円", "400〜599万円", "600〜799万円", "800〜999万円", "1,000〜1,499万円", "1,500〜1,999万円", "2,000万円以上",
+        "300万円未満", "300~600万円未満", "600~800万円未満", "800~1000万円未満", "1000万円以上",
+    },
     "area": {"戦略", "総合", "IT", "その他", "未定"},
-    "timing": {"3カ月以内", "3カ月～6カ月以内", "6ヶ月～1年以内", "1年以上先", "時期未定"},
+    "timing": {
+        "1か月以内", "2〜3か月以内", "4〜6か月以内", "7か月以降", "時期未定・情報収集中",
+        "3カ月以内", "3カ月～6カ月以内", "6ヶ月～1年以内", "1年以上先", "時期未定",
+    },
     "status": {"情報収集中", "応募前・準備中", "応募・選考中", "内定・オファーあり"},
+}
+
+# Instagram広告（career-check）の質問項目のうち、旧フォームになかったもの
+CAREER_APPLICATION_AD_CHOICES = {
+    "education": ("最終学歴", {"大学院", "大学", "高専", "短大・専門学校", "高校", "その他"}),
+    "priority": ("次の選択で最も大切にしたいこと", {
+        "仕事内容・ポジション", "年収・待遇", "専門性・スキル", "成長機会・裁量",
+        "勤務地・通勤条件", "働き方・ワークライフバランス", "まだ決めていない",
+    }),
 }
 
 
@@ -1826,6 +1846,24 @@ def _validate_career_application(req: CareerApplicationRequest) -> CareerApplica
         elif value not in CAREER_APPLICATION_CHOICES[field_name]:
             raise HTTPException(status_code=422, detail=f"{label}の選択肢が正しくありません")
     req.message = _career_trim(req.message, "相談内容", 5000)
+    # 広告フォーム由来の項目（年齢・最終学歴・重視条件）。未送信（旧フォーム）は許容し、送られた値だけ検証して message 末尾へ追記する
+    extra_lines = []
+    req.age = _career_trim(req.age, "年齢", 3)
+    if req.age:
+        # isdigit() は「²」などもTrueになり int() で例外（500）になるため、半角数字だけを受け付ける
+        if not re.fullmatch(r"[0-9]{1,3}", req.age) or not 18 <= int(req.age) <= 80:
+            raise HTTPException(status_code=422, detail="年齢は18〜80の数字で入力してください")
+        extra_lines.append(f"【年齢】{int(req.age)}歳")
+    for field_name, (label, choices) in CAREER_APPLICATION_AD_CHOICES.items():
+        value = _career_trim(getattr(req, field_name), label, 120)
+        setattr(req, field_name, value)
+        if value:
+            if value not in choices:
+                raise HTTPException(status_code=422, detail=f"{label}の選択肢が正しくありません")
+            extra_lines.append(f"【{label}】{value}")
+    if extra_lines:
+        extra_block = "\n".join(extra_lines)
+        req.message = f"{req.message}\n\n---\n{extra_block}" if req.message else extra_block
     req.gclid = _career_trim(req.gclid, "gclid", 500)
     req.gbraid = _career_trim(req.gbraid, "gbraid", 500)
     req.wbraid = _career_trim(req.wbraid, "wbraid", 500)

@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=20260624-0209">
-<link rel="stylesheet" href="theme.css?v=20261130-01">
+<link rel="stylesheet" href="theme.css?v=20261208-01">
 <link rel="stylesheet" href="css/sub-page.css?v=20261130-01">
   <title>お申し込み | SYMMETRY Lab株式会社</title>
   <style>
@@ -242,6 +242,7 @@
     .bk-consent { display: flex; gap: 10px; align-items: flex-start; font-size: .86rem; font-weight: 500; color: #1F2937; margin: 0 0 1rem; cursor: pointer; }
     .bk-consent input { margin-top: 6px; flex: none; }
     .bk-consent a { color: #1FA8C4; text-decoration: underline; }
+    .bk-consent .required { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; color: #1FA8C4; margin-left: 8px; }
     .bk-consent i { font-style: normal; font-size: .7rem; font-weight: 600; color: #fff; background: #1FA8C4; border-radius: 2px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
     /* 送信ボタン：薄水色＋黒文字 → hover/クリックでコーポレート水色＋白文字 */
     button.btn-primary.bk-submit {
@@ -253,6 +254,14 @@
       background: #36C9E6 !important; color: #fff !important; transform: none !important;
     }
     button.btn-primary.bk-submit:disabled { opacity: .7; cursor: wait; }
+    /* Day1〜3カードの申込ボタン：薄水色＋黒文字 → hover/クリックでコーポレート水色＋白文字 */
+    button.btn-primary.bk-day-apply {
+      background: rgb(215, 244, 250) !important; color: #1F2937 !important; box-shadow: none !important; transform: none !important;
+      transition: background .3s ease, color .3s ease !important;
+    }
+    button.btn-primary.bk-day-apply:hover, button.btn-primary.bk-day-apply:active, button.btn-primary.bk-day-apply:focus-visible {
+      background: #36C9E6 !important; color: #fff !important; transform: none !important;
+    }
     .selected-datetime {
       background: #f0fafe;
       border: 1px solid var(--color-accent);
@@ -328,8 +337,8 @@
               <li>M&Aにおける戦略コンサルの立ち位置と役割</li>
             </ul>
             <p style="font-size:1.5rem;font-weight:700;margin:1.5rem 0 0.5rem;">¥9,000<span style="font-size:0.9rem;font-weight:400;"> / 各日（税込）</span></p>
-            <p class="text-small text-light">各日テキスト込み</p>
-            <button class="btn-primary" style="margin-top:1rem;" data-training-type="practical_skills" data-day="Day1" data-day-name="Day1：基礎編" onclick="openBookingModal(this)">この講座に申し込む</button>
+            <p class="text-small text-light">実践課題/テキスト込み</p>
+            <button class="btn-primary bk-day-apply" style="margin-top:1rem;" data-training-type="practical_skills" data-day="Day1" data-day-name="Day1：基礎編" onclick="openBookingModal(this)">この講座に申し込む</button>
           </div>
         </div>
         <div class="service-card">
@@ -345,8 +354,8 @@
               <li>外部・内部環境分析における実践演習</li>
             </ul>
             <p style="font-size:1.5rem;font-weight:700;margin:1.5rem 0 0.5rem;">¥9,000<span style="font-size:0.9rem;font-weight:400;"> / 各日（税込）</span></p>
-            <p class="text-small text-light">各日テキスト込み</p>
-            <button class="btn-primary" style="margin-top:1rem;" data-training-type="practical_skills" data-day="Day2" data-day-name="Day2：実務編" onclick="openBookingModal(this)">この講座に申し込む</button>
+            <p class="text-small text-light">実践課題/テキスト込み</p>
+            <button class="btn-primary bk-day-apply" style="margin-top:1rem;" data-training-type="practical_skills" data-day="Day2" data-day-name="Day2：実務編" onclick="openBookingModal(this)">この講座に申し込む</button>
           </div>
         </div>
         <div class="service-card">
@@ -362,8 +371,8 @@
               <li>資料作成・Excel等の実務スキルの習得</li>
             </ul>
             <p style="font-size:1.5rem;font-weight:700;margin:1.5rem 0 0.5rem;">¥9,000<span style="font-size:0.9rem;font-weight:400;"> / 各日（税込）</span></p>
-            <p class="text-small text-light">各日テキスト込み</p>
-            <button class="btn-primary" style="margin-top:1rem;" data-training-type="practical_skills" data-day="Day3" data-day-name="Day3：総合編" onclick="openBookingModal(this)">この講座に申し込む</button>
+            <p class="text-small text-light">実践課題/テキスト込み</p>
+            <button class="btn-primary bk-day-apply" style="margin-top:1rem;" data-training-type="practical_skills" data-day="Day3" data-day-name="Day3：総合編" onclick="openBookingModal(this)">この講座に申し込む</button>
           </div>
         </div>
       </div>
@@ -446,7 +455,7 @@
             <input type="text" id="booking-coupon" name="referral_code" placeholder="例：FRIEND-XXXX">
           </div>
 
-          <label class="cf-consent bk-consent"><input type="checkbox" id="booking-consent" name="privacy_consent" required><span><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します <i>必須</i></span></label>
+          <label class="cf-consent bk-consent"><input type="checkbox" id="booking-consent" name="privacy_consent" required><span><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します <span class="required">*必須</span></span></label>
 
           <button type="submit" class="btn-primary bk-submit" id="submit-btn">
             お支払いに進む

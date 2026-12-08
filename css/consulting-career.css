@@ -1,22 +1,27 @@
-/* Consulting-career LP: 申込フォーム・相談日時カレンダーの部品。
-   ページ全体の見た目は ../style.css（サービスページと共通）と consulting-career-theme.css が担当する */
+/* Consulting-career: 申込フォーム・相談日時カレンダーの部品。
+   ページ全体の見た目は お問い合わせページと共通の css/style.css・theme.css・css/sub-page.css が担当し、
+   このファイルはフォーム部品だけを受け持つ（色の変数はこのページ内で定義する） */
+.career-page {
+  --ink: #1F2937; --ink-2: #374151; --mute: #5B6B78; --line: rgba(31, 41, 55, .14);
+  --tiffany: #36C9E6; --tiffany-dark: #1FA8C4; --tiffany-bg: #EBF9FC; --bg: #F6F8F9;
+}
 
-/* フォーム：サービスページのコンサル相談フォーム（.cf-row）と同じ見た目 */
-.career-form-heading { padding-bottom: 14px; margin-bottom: 4px; border-bottom: 1px solid var(--line); font-size: 1.1rem; font-weight: 500; color: var(--ink); }
-.career-form-heading small { color: var(--mute); font-size: .72rem; font-weight: 400; }
-.career-form-status { min-height: 0; margin-top: 12px; padding: 0; font-size: .86rem; }
+/* フォームのカード：お問い合わせページのフォームと同じ、すりガラスの白いカード */
+.career-form-card { max-width: 780px; min-width: 0; padding: 2rem; background: var(--card-bg); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); border: var(--glass-border); box-shadow: var(--glass-shadow); border-radius: 20px; }
+
+.career-form-status { min-height: 0; margin-bottom: 12px; padding: 0; font-size: .86rem; }
 .career-form-status.is-error { padding: 12px 16px; border-radius: 2px; background: #FEF2F2; color: #B91C1C; }
-.career-form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 16px; margin-top: 22px; }
+.career-form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
 .career-field { min-width: 0; display: grid; gap: 6px; align-content: start; }
 fieldset.career-field { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
 .career-field-wide { grid-column: 1 / -1; }
-.career-field label, .career-field legend { display: block; font-size: .86rem; font-weight: 600; color: var(--ink); }
+.career-field label, .career-field legend { display: block; font-size: 1rem; font-weight: 700; color: var(--ink); }
 .career-field legend { padding: 0; margin-bottom: 6px; }
-.career-field label small, .career-appointment-heading h3 small { color: var(--mute); font-size: .72rem; font-weight: 400; }
-/* 必須バッジ（サービスページの「必須」と同じ） */
-.career-field i, .career-consent i { font-style: normal; font-size: 0; margin-left: 6px; vertical-align: 1px; }
-.career-field i::after, .career-consent i::after { content: '必須'; display: inline-block; font-size: .7rem; font-weight: 600; line-height: 1.6; color: #fff; background: var(--tiffany-dark); border-radius: 2px; padding: 1px 6px; }
-.career-field input:not([type="radio"]):not([type="checkbox"]), .career-field select, .career-field textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 2px; background: rgba(255,255,255,.9); font: inherit; font-size: .95rem; color: var(--ink); }
+.career-field label small, .career-appointment-heading h3 small { color: var(--mute); font-size: .78rem; font-weight: 400; }
+/* 必須表記：お問い合わせページと同じ「*必須」（背景なし・青文字） */
+.career-req { color: var(--tiffany-dark); font-weight: 700; }
+.career-consent .career-req { font-size: .9rem; }
+.career-field input:not([type="radio"]):not([type="checkbox"]), .career-field select, .career-field textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,.9); box-sizing: border-box; font: inherit; font-size: .95rem; color: var(--ink); }
 .career-field input:not([type="radio"]):not([type="checkbox"]), .career-field select { height: 48px; }
 .career-field textarea { resize: vertical; min-height: 140px; }
 .career-field input:focus, .career-field select:focus, .career-field textarea:focus { outline: 2px solid var(--tiffany); outline-offset: 1px; border-color: transparent; }
@@ -24,14 +29,17 @@ fieldset.career-field { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
 .career-error { display: block; min-height: 16px; color: #B42318; font-size: .75rem; line-height: 1.5; }
 .career-error:empty { min-height: 0; }
 .career-radio-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-.career-radio-grid label { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 12px; border: 1px solid var(--line); border-radius: 2px; background: rgba(255,255,255,.9); font-size: .9rem; font-weight: 500; cursor: pointer; }
+.career-radio-grid label { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 12px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,.9); font-size: .9rem; font-weight: 500; cursor: pointer; }
 .career-radio-grid label:has(input:checked) { border-color: var(--tiffany); background: var(--tiffany-bg); }
 .career-radio-grid input { accent-color: var(--tiffany-dark); }
-.career-consent { display: flex; align-items: flex-start; gap: 10px; margin: 18px 0 0; font-size: .86rem; font-weight: 500; line-height: 1.7; color: var(--ink); cursor: pointer; }
+.career-consent { display: flex; align-items: flex-start; gap: 10px; margin: 24px 0 0; font-size: .9rem; font-weight: 500; line-height: 1.7; color: var(--ink); cursor: pointer; }
 .career-consent input { flex: none; margin-top: 6px; accent-color: var(--tiffany-dark); }
 .career-consent a { color: var(--tiffany-dark); text-decoration: underline; }
 .career-consent-error { margin-top: 4px; }
-.career-submit { width: 100%; margin-top: 20px; border: 0; cursor: pointer; font: inherit; font-size: .95rem; }
+.career-disclaimer { margin: 10px 0 0; color: var(--mute); font-size: .8rem; line-height: 1.7; }
+/* 送信ボタン：薄水色＋黒文字 → hover/クリックでコーポレート水色＋白文字（theme.css の濃い色の指定より優先させる） */
+.career-page button.career-submit { display: block; width: 100%; margin-top: 20px; padding: .85rem 2rem; cursor: pointer; font: inherit; font-size: 1rem; background: rgb(215, 244, 250) !important; color: var(--ink) !important; border: 0 !important; border-radius: 999px !important; box-shadow: none !important; transform: none !important; transition: background .3s, color .3s !important; }
+.career-page button.career-submit:hover, .career-page button.career-submit:active, .career-page button.career-submit:focus-visible { background: var(--tiffany) !important; color: #fff !important; transform: none !important; outline: none; }
 .career-submit:disabled { opacity: .6; cursor: wait; }
 .career-form-footnote { margin: 10px 0 0; color: var(--mute); text-align: center; font-size: .75rem; }
 .career-spinner { display: inline-block; width: 15px; height: 15px; margin-right: 7px; border: 2px solid rgba(31,41,55,.25); border-top-color: var(--ink); border-radius: 50%; vertical-align: -3px; animation: career-spin .8s linear infinite; }
@@ -82,7 +90,12 @@ fieldset.career-field { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
   .career-appointment-heading { display: block; }
   .career-appointment-badge { display: inline-block; margin-top: 10px; }
   .career-time-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .career-form-grid { grid-template-columns: 1fr; gap: 16px; }
+  .career-form-card { padding: 1.25rem; }
+  .career-form-grid { grid-template-columns: 1fr; gap: 20px; }
   .career-field-wide { grid-column: auto; }
   .career-radio-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ボタンの初期見た目の打ち消し（共通CSSにリセットが無いため） */
+.career-schedule-skip, .career-calendar-header button, .career-time-button { background: none; border: 0; font-family: inherit; cursor: pointer; }
+.career-time-button { border: 1px solid var(--line); background: rgba(255,255,255,.9); }

@@ -12,11 +12,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- お問い合わせページ（contact.html）と同じ共通スタイル → フォーム部品（consulting-career.css）→ このページの調整（consulting-career-theme.css）の順に重ねる -->
   <link rel="stylesheet" href="../css/style.css?v=20260624-0209">
-  <link rel="stylesheet" href="../css/consulting-career.css?v=20261130-01">
-  <!-- HPの新デザインにそろえる：共通部品（theme.css）→ LP用の上書き（consulting-career-theme.css）の順に重ねる -->
-  <link rel="stylesheet" href="../theme.css?v=20261130-01">
-  <link rel="stylesheet" href="../css/consulting-career-theme.css?v=20261130-01">
+  <link rel="stylesheet" href="../theme.css?v=20261208-01">
+  <link rel="stylesheet" href="../css/sub-page.css?v=20261130-01">
+  <link rel="stylesheet" href="../css/consulting-career.css?v=20261208-01">
+  <link rel="stylesheet" href="../css/consulting-career-theme.css?v=20261208-01">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <title>コンサル転職支援｜戦略・総合コンサルへの中途転職 | SYMMETRY Lab</title>
 </head>
@@ -29,76 +30,21 @@
   </header>
   <nav class="nav" id="nav" aria-label="ページ内ナビゲーション">
     <div class="nav-inner">
-      <a href="#target" class="nav-item">こんな方へ</a>
-      <a href="#flow" class="nav-item">ご利用の流れ</a>
       <a href="#faq" class="nav-item">よくある質問</a>
       <a href="#application" class="nav-item">無料で相談する</a>
     </div>
   </nav>
 
   <main>
-    <section class="career-hero">
-      <div class="career-container career-hero-inner">
-        <div class="career-hero-copy">
-          <p class="career-kicker">Our support</p>
-          <h1>コンサル転職を、<span>確かな一歩に</span></h1>
-          <p class="career-lead">戦略・総合コンサルティングファームへの中途転職に特化。<br>求人紹介だけでなく、書類作成から人物面接、さらには<br>ケース面接まで、入社まで一気通貫で支援します。</p>
-          <div class="career-hero-actions">
-            <a href="#application" class="career-button"><span>転職支援を無料で相談する <b aria-hidden="true">→</b></span><small>（所要時間：1分）</small></a>
-          </div>
-        </div>
-        <ul class="career-hero-benefits" aria-label="SYMMETRY Labの支援の特長">
-          <li><img class="career-benefit-icon" src="../images/benefit-icon-free.png" alt="" aria-hidden="true"><span>書類作成やケース面接など、<br>全ての支援が入社まで完全無料</span></li>
-          <li><img class="career-benefit-icon" src="../images/benefit-icon-advisor.png" alt="" aria-hidden="true"><span>外資戦略コンサル出身者が、<br>全てのプロセスを一貫して支援</span></li>
-          <li><img class="career-benefit-icon" src="../images/benefit-icon-decision.png" alt="" aria-hidden="true"><span>無理な応募は勧めず、求職者様が<br>納得できる意思決定を支援</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="career-section" id="target">
-      <div class="career-container">
-        <div class="career-section-heading">
-          <p class="career-kicker">Are you struggling with any of these</p>
-          <h2>あなたは、こんな壁にぶつかっていませんか？</h2>
-        </div>
-        <div class="career-target-grid">
-          <article class="career-target-card career-target-card-1"><h3><span class="career-target-quote" aria-hidden="true">“</span><span class="career-target-title">自分がコンサルで通用<span class="career-text-keep">する</span>のかわからない…</span></h3><p>コンサルティングファームの情報収集を始めたものの、コンサル適性があるのか、どのファームなら可能性があるのか等、自分の現在地がわからない方</p><span class="career-target-illustration" aria-hidden="true"></span></article>
-          <article class="career-target-card career-target-card-2"><h3><span class="career-target-quote" aria-hidden="true">“</span><span class="career-target-title">現状の選考対策で受かるのか不安…</span></h3><p>職務経歴書は自己流、ケース面接は書店の対策本を読んだだけ…「この準備で本当に受かるのか」を選考を熟知した人へ確認したい方</p><span class="career-target-illustration" aria-hidden="true"></span></article>
-          <article class="career-target-card career-target-card-3"><h3><span class="career-target-quote" aria-hidden="true">“</span><span class="career-target-title">現職が忙しく、なかなか<span class="career-text-keep">転職</span>活動が進まない…</span></h3><p>平日は業務で手一杯。限られた時間で「何から・どの順で」準備すべきかを明確にし、最短距離で選考に臨みたい方</p><span class="career-target-illustration" aria-hidden="true"></span></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="career-section" id="support">
-      <div class="career-container">
-        <div class="career-section-heading">
-          <p class="career-kicker">How it works</p>
-          <h2>ご利用の流れ</h2>
-        </div>
-        <ol class="career-flow" id="flow">
-          <li><span>01</span><i class="career-flow-connector" aria-hidden="true"></i><img src="../images/flow-step-1-source.png" alt="" aria-hidden="true"><div><h3>無料相談申込</h3><p>まずはWebから無料相談申込。現在の状況やご希望のファームなどをお聞かせください。</p></div></li>
-          <li><span>02</span><i class="career-flow-connector" aria-hidden="true"></i><img src="../images/flow-step-2-source.png" alt="" aria-hidden="true"><div><h3>初回面談</h3><p>あなたの経験や希望を詳しくお聞かせいただき、転職の進め方・対策内容を確認します。</p></div></li>
-          <li><span>03</span><i class="career-flow-connector" aria-hidden="true"></i><img src="../images/flow-step-3-source.png" alt="" aria-hidden="true"><div><h3>求人紹介</h3><p>提携する人材紹介会社と連携し、あなたのキャリア設計に最適な求人を厳選してご紹介します。</p></div></li>
-          <li><span>04</span><i class="career-flow-connector" aria-hidden="true"></i><img src="../images/flow-step-4-source.png" alt="" aria-hidden="true"><div><h3>書類添削</h3><p>職務経歴書や志望動機を、面接官に刺さる構成・表現へ磨き上げます。</p></div></li>
-          <li><span>05</span><i class="career-flow-connector" aria-hidden="true"></i><img src="../images/flow-step-5-source.png" alt="" aria-hidden="true"><div><h3>面接対策</h3><p>志望動機を問う人物面接から、最大の関門であるケース面接まで、徹底的に対策します。</p></div></li>
-          <li><span>06</span><i class="career-flow-connector" aria-hidden="true"></i><img src="../images/flow-step-6-source.png" alt="" aria-hidden="true"><div><h3>内定後の伴走</h3><p>オファー内容の確認から条件交渉や入社前の準備まで、内定後も伴走します。</p></div></li>
-        </ol>
-        <p class="career-flow-note">※求人紹介および応募手続、条件交渉は、提携する人材紹介会社と連携して担当します。</p>
-      </div>
-    </section>
-
-    <section class="career-application" id="application">
-      <div class="career-container career-application-layout">
-        <div class="career-application-intro">
-          <div class="career-application-message">
-            <p class="career-kicker">Consulting career support</p>
-            <h2>まずは、現在の状況を<br>お聞かせください</h2>
-            <p>転職を急いでいない段階でも構いません。ご入力内容を確認のうえ、担当者よりご連絡します。※転職支援は完全無料で実施します。</p>
-          </div>
-          <p class="career-disclaimer">ご入力内容は相談対応のために使用し、適切に管理します。詳しくは<a href="../privacy.html">プライバシーポリシー</a>をご確認ください。</p>
+    <!-- 無料相談フォーム（お問い合わせページと同じ簡素な構成）。送信は js/consulting-career.js、計測は js/consulting-career-tracking.js -->
+    <section class="section career-contact" id="application">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Consulting career support</p>
+          <h1>無料相談</h1>
+          <p>転職を検討されている段階でも構いませんので、まずは下記の無料相談申込フォームをご入力ください。<br>ご入力内容を確認のうえ、担当者よりご連絡します。<br>※転職支援は完全無料で実施します。</p>
         </div>
         <div class="career-form-card">
-          <div class="career-form-heading"><span>無料相談申込フォーム</span></div>
           <div class="career-form-status" id="career-form-status" role="status" aria-live="polite"></div>
           <form id="career-application-form" novalidate>
             <input type="hidden" id="career-tracking-lead-id" name="tracking_lead_id" value="">
@@ -117,17 +63,20 @@
             <input type="hidden" id="career-last-touch-at" name="last_touch_at" value="">
             <input type="hidden" id="career-appointment-mode" name="appointment_mode" value="">
             <div class="career-form-grid">
-              <div class="career-field career-field-wide"><label for="career-name">氏名 <i>*</i></label><input id="career-name" name="name" type="text" autocomplete="name" placeholder="山田 太郎" required><span class="career-error" data-error-for="career-name"></span></div>
-              <div class="career-field"><label for="career-email">メールアドレス <i>*</i></label><input id="career-email" name="email" type="email" autocomplete="email" placeholder="example@email.com" required><span class="career-error" data-error-for="career-email"></span></div>
-              <div class="career-field"><label for="career-phone">電話番号 <i>*</i></label><input id="career-phone" name="phone" type="tel" autocomplete="tel" placeholder="090-1234-5678" required><span class="career-error" data-error-for="career-phone"></span></div>
-              <div class="career-field"><label for="career-industry">現在の業界 <i>*</i></label><select id="career-industry" name="industry" required><option value="">選択してください</option><option>金融・保険</option><option>IT・インターネット</option><option>メーカー</option><option>商社・物流</option><option>広告・メディア</option><option>官公庁・非営利</option><option>小売・サービス</option><option>医療・ヘルスケア</option><option>コンサルティング</option><option>その他</option></select><span class="career-error" data-error-for="career-industry"></span></div>
-              <div class="career-field"><label for="career-job">現在の職種 <i>*</i></label><select id="career-job" name="job" required><option value="">選択してください</option><option>営業・事業開発</option><option>企画・マーケティング</option><option>経営企画・管理</option><option>IT・エンジニア</option><option>金融専門職</option><option>コンサルタント</option><option>その他</option></select><span class="career-error" data-error-for="career-job"></span></div>
-              <div class="career-field"><label for="career-experience">社会人経験年数 <i>*</i></label><select id="career-experience" name="experience" required><option value="">選択してください</option><option>1~3年目</option><option>4~6年目</option><option>7~10年目</option><option>11年目以上</option></select><span class="career-error" data-error-for="career-experience"></span></div>
-              <div class="career-field"><label for="career-income">現在の年収帯 <i>*</i></label><select id="career-income" name="income" required><option value="">選択してください</option><option>300万円未満</option><option>300~600万円未満</option><option>600~800万円未満</option><option>800~1000万円未満</option><option>1000万円以上</option></select><span class="career-error" data-error-for="career-income"></span></div>
-              <fieldset class="career-field career-field-wide" id="career-area"><legend>希望するコンサル領域 <i>*</i></legend><div class="career-radio-grid"><label><input type="checkbox" name="area" value="戦略"> 戦略</label><label><input type="checkbox" name="area" value="総合"> 総合</label><label><input type="checkbox" name="area" value="IT"> IT</label><label><input type="checkbox" name="area" value="その他"> その他</label><label><input type="checkbox" name="area" value="未定"> 未定</label></div><span class="career-error" data-error-for="career-area"></span></fieldset>
-              <div class="career-field"><label for="career-timing">転職希望時期 <i>*</i></label><select id="career-timing" name="timing" required><option value="">選択してください</option><option>3カ月以内</option><option>3カ月～6カ月以内</option><option>6ヶ月～1年以内</option><option>1年以上先</option><option>時期未定</option></select><span class="career-error" data-error-for="career-timing"></span></div>
-              <div class="career-field"><label for="career-status">現在の転職活動・選考状況 <i>*</i></label><select id="career-status" name="status" required><option value="">選択してください</option><option>情報収集中</option><option>応募前・準備中</option><option>応募・選考中</option><option>内定・オファーあり</option></select><span class="career-error" data-error-for="career-status"></span></div>
-              <div class="career-field career-field-wide"><label for="career-message">相談したい内容・志望ファーム <small>（任意）</small></label><textarea id="career-message" name="message" rows="4" placeholder="例：ケース面接の準備方法や、経験を活かせるファームについて相談したい"></textarea></div>
+              <div class="career-field career-field-wide"><label for="career-name">氏名 <span class="career-req">*必須</span></label><input id="career-name" name="name" type="text" autocomplete="name" maxlength="120" placeholder="山田 太郎" required><span class="career-error" data-error-for="career-name"></span></div>
+              <div class="career-field"><label for="career-email">メールアドレス <span class="career-req">*必須</span></label><input id="career-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="example@email.com" required><span class="career-error" data-error-for="career-email"></span></div>
+              <div class="career-field"><label for="career-phone">電話番号 <span class="career-req">*必須</span></label><input id="career-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="090-1234-5678" required><span class="career-error" data-error-for="career-phone"></span></div>
+              <div class="career-field"><label for="career-age">年齢 <span class="career-req">*必須</span></label><input id="career-age" name="age" type="number" inputmode="numeric" min="18" max="80" autocomplete="off" placeholder="例：24" required><span class="career-error" data-error-for="career-age"></span></div>
+              <div class="career-field"><label for="career-education">最終学歴 <span class="career-req">*必須</span></label><select id="career-education" name="education" required><option value="">選択してください</option><option>大学院</option><option>大学</option><option>高専</option><option>短大・専門学校</option><option>高校</option><option>その他</option></select><span class="career-error" data-error-for="career-education"></span></div>
+              <div class="career-field"><label for="career-industry">現在の業界 <span class="career-req">*必須</span></label><select id="career-industry" name="industry" required><option value="">選択してください</option><option>金融・保険</option><option>IT・インターネット</option><option>メーカー</option><option>商社・物流</option><option>広告・メディア</option><option>官公庁・非営利</option><option>小売・サービス</option><option>医療・ヘルスケア</option><option>コンサルティング</option><option>その他</option></select><span class="career-error" data-error-for="career-industry"></span></div>
+              <div class="career-field"><label for="career-job">現在の職種 <span class="career-req">*必須</span></label><select id="career-job" name="job" required><option value="">選択してください</option><option>営業・事業開発</option><option>企画・マーケティング</option><option>経営企画・管理</option><option>IT・エンジニア</option><option>金融専門職</option><option>コンサルタント</option><option>その他</option></select><span class="career-error" data-error-for="career-job"></span></div>
+              <div class="career-field"><label for="career-experience">社会人経験年数 <span class="career-req">*必須</span></label><select id="career-experience" name="experience" required><option value="">選択してください</option><option>1~3年目</option><option>4~6年目</option><option>7~10年目</option><option>11年目以上</option></select><span class="career-error" data-error-for="career-experience"></span></div>
+              <div class="career-field"><label for="career-income">現在のおおよその年収 <span class="career-req">*必須</span></label><select id="career-income" name="income" required><option value="">選択してください</option><option>〜399万円</option><option>400〜599万円</option><option>600〜799万円</option><option>800〜999万円</option><option>1,000〜1,499万円</option><option>1,500〜1,999万円</option><option>2,000万円以上</option></select><span class="career-error" data-error-for="career-income"></span></div>
+              <fieldset class="career-field career-field-wide" id="career-area"><legend>希望するコンサル領域 <span class="career-req">*必須</span></legend><div class="career-radio-grid"><label><input type="checkbox" name="area" value="戦略"> 戦略</label><label><input type="checkbox" name="area" value="総合"> 総合</label><label><input type="checkbox" name="area" value="IT"> IT</label><label><input type="checkbox" name="area" value="その他"> その他</label><label><input type="checkbox" name="area" value="未定"> 未定</label></div><span class="career-error" data-error-for="career-area"></span></fieldset>
+              <div class="career-field"><label for="career-timing">転職・キャリア相談の時期 <span class="career-req">*必須</span></label><select id="career-timing" name="timing" required><option value="">選択してください</option><option>1か月以内</option><option>2〜3か月以内</option><option>4〜6か月以内</option><option>7か月以降</option><option>時期未定・情報収集中</option></select><span class="career-error" data-error-for="career-timing"></span></div>
+              <div class="career-field"><label for="career-status">現在の転職活動・選考状況 <span class="career-req">*必須</span></label><select id="career-status" name="status" required><option value="">選択してください</option><option>情報収集中</option><option>応募前・準備中</option><option>応募・選考中</option><option>内定・オファーあり</option></select><span class="career-error" data-error-for="career-status"></span></div>
+              <div class="career-field"><label for="career-priority">次の選択で最も大切にしたいこと <span class="career-req">*必須</span></label><select id="career-priority" name="priority" required><option value="">選択してください</option><option>仕事内容・ポジション</option><option>年収・待遇</option><option>専門性・スキル</option><option>成長機会・裁量</option><option>勤務地・通勤条件</option><option>働き方・ワークライフバランス</option><option>まだ決めていない</option></select><span class="career-error" data-error-for="career-priority"></span></div>
+              <div class="career-field career-field-wide"><label for="career-message">相談したい内容・志望ファーム <small>（任意）</small></label><textarea id="career-message" name="message" rows="4" maxlength="5000" placeholder="例：ケース面接の準備方法や、経験を活かせるファームについて相談したい"></textarea></div>
             </div>
             <section class="career-appointment" aria-labelledby="career-appointment-title">
               <div class="career-appointment-heading">
@@ -144,9 +93,10 @@
               <input type="hidden" id="career-appointment" name="appointment" value="">
             <button type="button" class="career-schedule-skip" id="career-schedule-skip">この場で決めず、後日調整</button>
             </section>
-            <label class="career-consent"><input id="career-consent" name="consent" type="checkbox" required><span><a href="../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を確認し、個人情報の取扱いに同意します。 <i>*</i></span></label>
+            <label class="career-consent"><input id="career-consent" name="consent" type="checkbox" required><span><a href="../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を確認し、個人情報の取扱いに同意します。 <span class="career-req">*必須</span></span></label>
             <span class="career-error career-consent-error" data-error-for="career-consent"></span>
-            <button class="career-submit" type="submit"><span class="career-submit-label">転職支援について相談する</span><span class="career-submit-loading" hidden><span class="career-spinner" aria-hidden="true"></span>送信中…</span></button>
+            <p class="career-disclaimer">ご入力内容は相談対応のために使用し、適切に管理します。詳しくはプライバシーポリシーをご確認ください。</p>
+            <button class="btn-soft career-submit" type="submit"><span class="career-submit-label">転職支援について相談する</span><span class="career-submit-loading" hidden><span class="career-spinner" aria-hidden="true"></span>送信中…</span></button>
             <p class="career-form-footnote">送信前に入力内容をご確認ください。</p>
           </form>
           <div class="career-complete" id="career-complete" hidden>
@@ -156,15 +106,34 @@
       </div>
     </section>
 
-    <section class="career-section" id="faq">
-      <div class="career-container career-faq-layout">
-        <div class="career-section-heading career-section-heading-left"><p class="career-kicker">FAQ</p><h2>よくある質問</h2></div>
-        <div class="career-faq-list">
-          <details open><summary><span class="career-faq-label" aria-hidden="true">Q</span><span>相談だけでも申し込めますか？</span></summary><p><span class="career-faq-label career-faq-label-answer" aria-hidden="true">A</span><span>はい。転職時期が未定の方や、まず選択肢を知りたい方もご相談いただけます。※転職支援は完全無料で実施します。</span></p></details>
-          <details open><summary><span class="career-faq-label" aria-hidden="true">Q</span><span>どのような人が対象ですか？</span></summary><p><span class="career-faq-label career-faq-label-answer" aria-hidden="true">A</span><span>社会人経験があり、戦略・総合コンサルティングファームへの中途転職を検討している方が主な対象です。</span></p></details>
-          <details open><summary><span class="career-faq-label" aria-hidden="true">Q</span><span>求人紹介もしてもらえますか？</span></summary><p><span class="career-faq-label career-faq-label-answer" aria-hidden="true">A</span><span>求人紹介・応募手続は、提携する人材紹介会社が担当します。ご希望と状況に応じて連携をご案内します。</span></p></details>
-          <details open><summary><span class="career-faq-label" aria-hidden="true">Q</span><span>ケース面接の経験がなくても大丈夫ですか？</span></summary><p><span class="career-faq-label career-faq-label-answer" aria-hidden="true">A</span><span>問題ありません。ケース面接の基本的な考え方から、現在の理解度に合わせて準備します。</span></p></details>
-          <details open><summary><span class="career-faq-label" aria-hidden="true">Q</span><span>相談内容はどのように扱われますか？</span></summary><p><span class="career-faq-label career-faq-label-answer" aria-hidden="true">A</span><span>お預かりした個人情報は、相談対応および転職支援の目的で適切に取り扱います。詳しくは<a href="../privacy.html">プライバシーポリシー</a>をご確認ください。</span></p></details>
+    <!-- よくある質問：転職支援に関するものだけを、従来のこのページの文言のまま抜粋 -->
+    <section class="section faq-home" id="faq">
+      <div class="container">
+        <div class="faq-body">
+          <p class="label"><img src="../images/favicon-mark.png" alt="" class="lbl-mark">FAQ</p>
+          <h2 class="h2">よくある質問</h2>
+          <div class="faq-list">
+          <details class="faq-item">
+            <summary>相談だけでも申し込めますか？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>はい。転職時期が未定の方や、まず選択肢を知りたい方もご相談いただけます。※転職支援は完全無料で実施します。</p>
+          </details>
+          <details class="faq-item">
+            <summary>どのような人が対象ですか？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>社会人経験があり、戦略・総合コンサルティングファームへの中途転職を検討している方が主な対象です。</p>
+          </details>
+          <details class="faq-item">
+            <summary>求人紹介もしてもらえますか？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>求人紹介・応募手続は、提携する人材紹介会社が担当します。ご希望と状況に応じて連携をご案内します。</p>
+          </details>
+          <details class="faq-item">
+            <summary>ケース面接の経験がなくても大丈夫ですか？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>問題ありません。ケース面接の基本的な考え方から、現在の理解度に合わせて準備します。</p>
+          </details>
+          <details class="faq-item">
+            <summary>相談内容はどのように扱われますか？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>お預かりした個人情報は、相談対応および転職支援の目的で適切に取り扱います。詳しくは<a href="../privacy.html">プライバシーポリシー</a>をご確認ください。</p>
+          </details>
+          </div>
         </div>
       </div>
     </section>
@@ -180,7 +149,8 @@
     <p class="wrap copy">&copy; 2026 SYMMETRY Lab株式会社 All rights reserved.</p>
   </footer>
   <script src="../js/consulting-career-tracking.js?v=20260822-ads-fix15" defer></script>
-  <script src="../js/consulting-career.js"></script>
+  <script src="../js/consulting-career.js?v=20261208-01"></script>
+  <script src="../js/main.js"></script>
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
   <script type="module" src="../sub.js?v=20261126-01"></script>
 </body>

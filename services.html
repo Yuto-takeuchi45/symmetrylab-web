@@ -18,7 +18,7 @@
   <!-- 幕が開く演出は、同じタブで最初に開いたときだけ再生する（ページを移動するたびに幕が一瞬ちらつかないように）。
        描画前に判定するため、スタイルより先に実行する -->
   <script>try { if (sessionStorage.getItem('slab-intro-done')) document.documentElement.classList.add('intro-done'); } catch (e) {}</script>
-  <link rel="stylesheet" href="style.css?v=20261130-01">
+  <link rel="stylesheet" href="style.css?v=20261208-01">
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -202,7 +202,7 @@
               <li><b>Day 2</b>実務編</li>
               <li><b>Day 3</b>総合編</li>
             </ul>
-            <div class="pfoot"><span class="price">¥9,000<small>/各日（税込）</small></span><a href="job.html#practical-skills" class="more">詳細</a></div>
+            <div class="pfoot"><span class="price">¥9,000<small>/各日（税込）</small></span><a href="job.html" class="more">詳細</a></div>
             <a href="booking.html" class="btn" data-roll><span class="roll">ジョブ対策講座を申し込む</span> <svg class="ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
           </article>
         </div>
@@ -296,23 +296,23 @@
             <!-- ボット対策の隠し項目（人には見えず、入力されていたら受け付けない） -->
             <input type="text" name="website" value="" autocomplete="off" tabindex="-1" aria-hidden="true" class="hp-field">
             <div class="cf-row">
-              <label for="cf-company">会社名 <i>必須</i></label>
+              <label for="cf-company">会社名 <i>*必須</i></label>
               <input id="cf-company" name="company" type="text" autocomplete="organization" maxlength="200" required>
             </div>
             <div class="cf-row">
-              <label for="cf-name">氏名 <i>必須</i></label>
+              <label for="cf-name">氏名 <i>*必須</i></label>
               <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="120" required>
             </div>
             <div class="cf-row">
-              <label for="cf-email">メールアドレス <i>必須</i></label>
+              <label for="cf-email">メールアドレス <i>*必須</i></label>
               <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" required>
             </div>
             <div class="cf-row">
-              <label for="cf-phone">電話番号 <i>必須</i></label>
+              <label for="cf-phone">電話番号 <i>*必須</i></label>
               <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required>
             </div>
             <div class="cf-row">
-              <label for="cf-type">ご相談の領域 <i>必須</i></label>
+              <label for="cf-type">ご相談の領域 <i>*必須</i></label>
               <select id="cf-type" name="inquiry_type" required>
                 <option value="">選択してください</option>
                 <option value="戦略コンサルティング">戦略コンサルティング</option>
@@ -321,10 +321,10 @@
               </select>
             </div>
             <div class="cf-row">
-              <label for="cf-message">ご相談内容 <i>必須</i></label>
+              <label for="cf-message">ご相談内容 <i>*必須</i></label>
               <textarea id="cf-message" name="message" rows="6" maxlength="5000" required placeholder="例：中期経営計画の策定を検討しており、進め方を相談したい"></textarea>
             </div>
-            <label class="cf-consent"><input type="checkbox" name="privacy_consent" required><span><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します <i>必須</i></span></label>
+            <label class="cf-consent"><input type="checkbox" name="privacy_consent" required><span><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します <i>*必須</i></span></label>
             <button type="submit" class="btn cf-submit"><span>送信する</span></button>
           </form>
           <!-- 送信完了の表示（送信が成功したらフォームと入れ替える） -->

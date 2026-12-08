@@ -271,8 +271,8 @@ body:not([data-page]) main > .sec:not(.hero) { padding: 100px 0; }
 .footer { position: relative; z-index: 2; background: var(--ink); color: #fff; padding: 70px 0 30px; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; }
 .footer .footer-brand { display: flex; gap: 16px; align-items: center; align-self: start; opacity: 1 !important; padding: 0 !important; }
-.footer-brand .brand-mark { width: 52px; height: auto; }
-.footer-brand .brand-text { white-space: nowrap; font-size: 1.8rem; font-weight: 600; letter-spacing: .18em; color: #fff; }
+.footer-brand .brand-mark { width: 42px; height: auto; }
+.footer-brand .brand-text { white-space: nowrap; font-size: 1.45rem; font-weight: 600; letter-spacing: .18em; color: #fff; }
 .footer-brand .brand-text b { font-weight: 400; letter-spacing: .04em; }
 .footer h4 { font-size: .78rem; letter-spacing: .2em; color: var(--tiffany-light); margin-bottom: 14px; font-weight: 500; }
 .footer a { display: block; font-size: .85rem; padding: 4px 0; opacity: .85; }
@@ -373,7 +373,7 @@ html:not(.has-gsap) .ch-item:not(.is-active) { visibility: hidden; }
 .consult-form { display: grid; gap: 18px; }
 .cf-row { display: grid; gap: 6px; }
 .cf-row label, .cf-consent { font-size: .86rem; font-weight: 600; color: var(--ink); }
-.consult-form i { font-style: normal; font-size: .7rem; font-weight: 600; color: #fff; background: var(--tiffany-dark); border-radius: 2px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
+.consult-form i { font-style: normal; font-weight: 700; color: var(--tiffany-dark); background: none; padding: 0; margin-left: 4px; }
 .cf-row input, .cf-row select, .cf-row textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 2px; background: rgba(255,255,255,.9); font: inherit; font-size: .95rem; color: var(--ink); }
 .cf-row textarea { resize: vertical; min-height: 140px; }
 .cf-row input:focus, .cf-row select:focus, .cf-row textarea:focus { outline: 2px solid var(--tiffany); outline-offset: 1px; border-color: transparent; }
@@ -399,7 +399,7 @@ html:not(.has-gsap) .ch-item:not(.is-active) { visibility: hidden; }
    （auto-phrase は Chrome・Edge が対応。未対応のブラウザでは通常の折り返しになる） */
 h1, h2, h3, h4, p, li, dd, dt, summary, figcaption { word-break: auto-phrase; line-break: strict; overflow-wrap: anywhere; }
 h1, h2, h3 { text-wrap: balance; }
-@media (max-width: 600px) { .footer-brand .brand-text, .site-footer .brand-text { font-size: 1.35rem; } .footer-brand .brand-mark, .site-footer .brand-mark { width: 42px; } }
+@media (max-width: 600px) { .footer-brand .brand-text, .site-footer .brand-text { font-size: 1.1rem; } .footer-brand .brand-mark, .site-footer .brand-mark { width: 34px; } }
 
 /* ---------- 第2フェーズの修正 ---------- */
 :root { --btn-soft: rgb(215, 244, 250); }
@@ -412,6 +412,7 @@ h1, h2, h3 { text-wrap: balance; }
 .cta-tile { background: linear-gradient(135deg, rgba(255,255,255,.3), rgba(255,255,255,.05)); color: var(--ink); text-shadow: none; }
 .cta-title { display: inline-flex; align-items: center; gap: 8px; }
 .cta-title .ph { width: 1em; height: 1em; transition: transform .5s var(--ease); }
+.cta-tile:hover, .cta-tile:active, .cta-tile:focus-visible { background: var(--tiffany); color: #fff; outline: none; }
 .cta-tile:hover .cta-title .ph { transform: translate(3px, -3px); }
 @media (max-width: 600px) { .cta-row { grid-template-columns: 1fr; } }
 

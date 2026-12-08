@@ -167,3 +167,31 @@ button.lp-form-submit.lp-form-submit--hero { padding: 13px 10px !important; marg
 .lp-hero-features { display: flex !important; flex-wrap: wrap; }
 .lp-hero-feature { overflow-wrap: normal !important; }
 .lp-problems-list h2 { font-size: clamp(1.7rem, 3.4vw, 2.8rem) !important; }
+
+/* ===== ケース面接対策LP（lp-case.html のみ・body.lp-case-page）追加修正 ===== */
+/* 同意行の「必須」：上の項目と同じ「*必須」（背景なし・青文字） */
+.lp-consent .required { font-size: 10px; font-weight: 600; letter-spacing: .1em; color: var(--lpm-tif-dark); margin-left: 8px; }
+
+/* 見出しの「コンサルへの就職・転職を」をPC幅で1行に（改行位置は <br class="lp-br-pc"> で固定。スマホ・狭いPC幅では従来どおり自然に折り返す） */
+.lp-case-page .lp-hero h1 .lp-br-pc { display: none; }
+@media (min-width: 1180px) {
+  .lp-case-page .lp-hero h1 .lp-br-pc { display: inline; }
+  .lp-case-page .lp-hero h1 { white-space: nowrap; font-size: clamp(2.1rem, calc((min(100vw, 1320px) - 2 * clamp(16px, 4vw, 56px) - 584px) / 12.3), 3.6rem) !important; }
+}
+
+/* 左の説明とフォームの間隔を広げる */
+@media (min-width: 961px) { .lp-case-page .lp-hero .lp-hero-inner { column-gap: 40px !important; } }
+@media (min-width: 1180px) { .lp-case-page .lp-hero .lp-hero-inner { column-gap: 64px !important; } }
+
+/* ✓の3項目は縦に1行ずつ */
+.lp-case-page .lp-hero-features { flex-direction: column !important; flex-wrap: nowrap !important; align-items: flex-start; gap: 8px !important; }
+
+/* 縦の間隔：見出し→本文は約2行分、本文→✓は1〜2行分、✓→実績カードは2〜3行分 */
+.lp-case-page .lp-hero h1 { margin-bottom: 36px !important; }
+.lp-case-page .lp-hero-sub { margin-bottom: 40px !important; }
+.lp-case-page .lp-hero-features { margin-bottom: 64px !important; }
+
+/* 選ばれる理由の番号：サービスページの Why SYMMETRY Lab（.wn）と同じ。「No.」は数字の下揃え、数字も青 */
+.lp-case-page .lp-solution-num .lp-wn { display: flex; align-items: baseline; gap: 8px; font-size: 5rem; font-weight: 300; line-height: .9; letter-spacing: -.05em; color: var(--lpm-tif); }
+.lp-case-page .lp-solution-num .lp-wn small { font-size: .78rem; font-weight: 600; letter-spacing: .08em; color: var(--lpm-tif-dark); line-height: 1; }
+@media (max-width: 700px) { .lp-case-page .lp-solution-num .lp-wn { font-size: 3.4rem; } }
