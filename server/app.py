@@ -3262,7 +3262,7 @@ PUBLIC_SITE_FOOTER = (
     '<footer class="footer site-footer"><div class="wrap footer-grid">'
     '<a href="/" class="footer-brand"><img src="/images/favicon-mark.png" alt="" class="brand-mark"><span class="brand-text">SYMMETRY <b>Lab</b></span></a>'
     '<div><h4>サービス</h4><a href="/services.html#career">キャリア形成支援事業</a><a href="/services.html#consulting">コンサルティング事業</a>'
-    '<a href="/job.html">ジョブ対策講座</a><a href="/lp-case.html">ケース面接対策講座</a><a href="/booking.html">お申し込み</a></div>'
+    '<a href="/booking.html">ジョブ対策講座</a><a href="/lp-case.html">ケース面接対策講座</a><a href="/booking.html">お申し込み</a></div>'
     '<div><h4>会社情報</h4><a href="/company.html">会社概要</a><a href="/works.html">実績</a><a href="/blog/">コラム</a></div>'
     '<div><h4>サポート</h4><a href="/faq.html">よくある質問</a><a href="/contact.html">お問い合わせ</a>'
     '<a href="/privacy.html">プライバシーポリシー</a><a href="/tokushoho.html">特定商取引法に基づく表記</a></div>'
@@ -4024,6 +4024,14 @@ def is_public_static_path(relative_path: str, is_dir: bool) -> bool:
     return os.path.splitext(parts[-1] if parts else "")[1].lower() in PUBLIC_STATIC_EXTENSIONS
 
 
+# 廃止した静的ページの恒久転送先（配信フォルダからの相対パス → 転送先URL）。
+# job.html は講座名が古いまま申込フォームを持っているため、検索や旧リンクから来た人が古い内容で
+# 申し込まないよう、最新の申込ページへ転送する（ファイル自体は履歴として残している）。
+LEGACY_STATIC_REDIRECTS = {
+    "job.html": "/booking.html",
+}
+
+
 class PublicStaticFiles(StaticFiles):
     """公開してよいファイルだけを返す StaticFiles。それ以外は存在しないもの（404）として扱う。
 
@@ -4040,6 +4048,21 @@ class PublicStaticFiles(StaticFiles):
         kwargs["follow_symlink"] = False
         super().__init__(*args, **kwargs)
         self._real_directory = os.path.realpath(self.directory)
+
+    async def get_response(self, path: str, scope):
+        """廃止したページへのアクセスなら、ファイルを探す前に転送先へ 301 で返す。
+
+        ここで判定するのは、Starlette が正規化した後のパスで比べられるため。個別ルートだと
+        /job.html/ や //job.html などの別表記や HEAD リクエストが素通りして旧ページが返ってしまう。
+        大文字小文字は区別しない（Windows など区別しない環境で旧ページが返らないようにするため）。
+        広告などの計測パラメータを失わないよう、クエリ文字列はそのまま引き継ぐ。
+        """
+        target = LEGACY_STATIC_REDIRECTS.get(path.replace("\\", "/").lower())
+        # GET/HEAD 以外は転送せず、通常の静的配信と同じく 405 を返させる（送信内容を転送先へ流さないため）
+        if target is not None and scope["method"] in ("GET", "HEAD"):
+            query = scope.get("query_string", b"").decode("latin-1")
+            return RedirectResponse(f"{target}?{query}" if query else target, status_code=301)
+        return await super().get_response(path, scope)
 
     def lookup_path(self, path: str):
         """通常の探索で見つかったファイルについて、公開可否を確認する。
